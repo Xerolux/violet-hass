@@ -12,7 +12,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -47,16 +47,14 @@ _MAIN_IDENTIFIER = (DOMAIN, "192.168.178.55_1")
 def _device_by_identifier(hass, entry, identifier):
     """Look up a device or child device by one identifier, scoped to its entry.
 
-    Identifiers are unique per config entry since Home Assistant 2026.8. From
-    2026.9 the sub-devices are child devices, which the main-device lookup does
-    not return, so both collections are searched.
+    Identifiers are unique per config entry since Home Assistant 2026.8. The
+    sub-devices are child devices, which the main-device lookup does not
+    return, so both collections are searched.
     """
     registry = dr.async_get(hass)
     if device := registry.async_get_device_by_identifier(identifier, entry.entry_id):
         return device
-    if device_hierarchy._SUPPORTS_CHILD_DEVICES:
-        return registry.async_get_child_device_by_identifier(identifier, entry.entry_id)
-    return None
+    return registry.async_get_child_device_by_identifier(identifier, entry.entry_id)
 
 
 @pytest.fixture
@@ -167,33 +165,21 @@ class TestDeviceInfo:
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        parent_key = (
-            "parent_device_id" if device_hierarchy._SUPPORTS_CHILD_DEVICES else "via_device_id"
-        )
-        assert dr.async_get(hass).async_get(info[parent_key]) is not None
+        assert dr.async_get(hass).async_get(info["parent_device_id"]) is not None
         # The deprecated identifier-tuple link is never written any more.
         assert "via_device" not in info
 
     def test_a_child_device_carries_no_hardware_identity(
         self, hass, config_entry, coordinator
     ):
-        """A child device is a logical part; the hardware belongs to the parent.
-
-        Before Home Assistant 2026.9 the sub-device is a device of its own and
-        does carry manufacturer and model, so the two models are asserted apart.
-        """
+        """A child device is a logical part; the hardware belongs to the parent."""
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        if device_hierarchy._SUPPORTS_CHILD_DEVICES:
-            assert "manufacturer" not in info
-            assert "model" not in info
-            assert "via_device_id" not in info
-            assert info["parent_device_id"]
-        else:
-            assert info["manufacturer"] == MANUFACTURER
-            assert info["model"]
-            assert "parent_device_id" not in info
+        assert "manufacturer" not in info
+        assert "model" not in info
+        assert "via_device_id" not in info
+        assert info["parent_device_id"]
 
     def test_parent_link_resolves_without_the_cache(self, hass, config_entry, coordinator):
         """The cached registry ids are an optimisation, not a requirement."""
@@ -204,10 +190,7 @@ class TestDeviceInfo:
         assert _main_device_id(hass, config_entry, coordinator) is not None
 
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
-        parent_key = (
-            "parent_device_id" if device_hierarchy._SUPPORTS_CHILD_DEVICES else "via_device_id"
-        )
-        assert dr.async_get(hass).async_get(info[parent_key]) is not None
+        assert dr.async_get(hass).async_get(info["parent_device_id"]) is not None
 
     def test_an_entity_stays_on_the_controller_without_a_parent(
         self, hass, config_entry, coordinator
@@ -221,11 +204,7 @@ class TestDeviceInfo:
         with patch.object(device_hierarchy, "_main_device_id", return_value=None):
             info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        if device_hierarchy._SUPPORTS_CHILD_DEVICES:
-            assert info["identifiers"] == {_MAIN_IDENTIFIER}
-        else:
-            assert info["identifiers"] == {sub_device_identifier(config_entry, "filter_pump")}
-            assert "via_device_id" not in info
+        assert info["identifiers"] == {_MAIN_IDENTIFIER}
 
     def test_unknown_key_stays_on_the_controller(self, hass, config_entry, coordinator):
         """Ungrouped entities keep the controller device."""
@@ -270,9 +249,6 @@ class TestPrecreateAndCleanup:
         devices, and their registry ids have to survive that: the ids are what
         entities are attached to and what device-targeted automations name.
         """
-        if not device_hierarchy._SUPPORTS_CHILD_DEVICES:
-            pytest.skip("Child devices require Home Assistant 2026.9 or newer")
-
         registry = dr.async_get(hass)
         main = registry.async_get_or_create(
             config_entry_id=config_entry.entry_id, identifiers={_MAIN_IDENTIFIER}
@@ -375,9 +351,8 @@ def test_child_info_uses_home_assistant_type(hass, config_entry, coordinator):
         translation_key: str
 
     with (
-        patch.object(device_hierarchy, "_SUPPORTS_CHILD_DEVICES", True),
         patch.object(device_hierarchy, "_main_device_id", return_value="parent-id"),
-        patch.object(dr, "ChildDeviceInfo", ChildInfo, create=True),
+        patch.object(dr, "ChildDeviceInfo", ChildInfo),
     ):
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
     assert isinstance(info, ChildInfo)

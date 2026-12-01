@@ -18,7 +18,7 @@ A: Ja! Multi-Controller ist vollständig unterstützt. Einfach mehrere Integrati
 A: Ja! Lokale Kommunikation mit SSL/TLS-Optionen und Input-Sanitization gegen Injection-Angriffe.
 
 **F: Welche Home Assistant Version?**
-A: Minimum 2026.8.0. CI testet gegen 2026.8.3 und 2026.9.x.
+A: Minimum 2026.11.0. CI testet gegen 2026.11.0 und 2026.11.3.
 
 ---
 
@@ -178,14 +178,8 @@ A: Services sind spezialisiert:
 ## Updates & Maintenance
 
 **F: Wie aktualisiere ich die Integration?**
-A: Über den Marketplace (ab Home Assistant 2026.11):
+A: Über den Marketplace:
 1. Einstellungen → Updates
-2. "Violet Pool Controller" finden
-3. Wenn verfügbar: "Aktualisieren"
-4. Home Assistant neu starten
-
-Oder mit HACS (Home Assistant 2026.8–2026.10):
-1. HACS → Integrationen
 2. "Violet Pool Controller" finden
 3. Wenn verfügbar: "Aktualisieren"
 4. Home Assistant neu starten

@@ -26,7 +26,7 @@ This project adheres to the [Home Assistant Code of Conduct](https://www.home-as
 
 - Python 3.14 or later (`scripts/setup-test-env.sh` refuses anything older,
   because Home Assistant needs it)
-- Home Assistant 2026.8.0 or later (the floor declared in `hacs.json`)
+- Home Assistant 2026.11.0 or later (the floor declared in `hacs.json`)
 - Git
 - A Violet Pool Controller device (or access to a simulator)
 

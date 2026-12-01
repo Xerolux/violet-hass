@@ -15,7 +15,7 @@ import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from violet_poolcontroller_api import VioletAuthError, VioletPoolAPIError
 
 from custom_components.violet_pool_controller import async_setup_entry

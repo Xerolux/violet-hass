@@ -6,7 +6,7 @@ import pytest
 from homeassistant.components.number import NumberEntityDescription
 from homeassistant.components.select import SelectEntityDescription
 from homeassistant.components.switch import SwitchEntityDescription
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.violet_pool_controller import (
     async_setup_entry,
@@ -141,9 +141,9 @@ class TestClimateErrorHandling:
         )
 
         # Should not crash; current_temperature may be None when data is None
-        assert climate.current_temperature is None
+        assert climate.native_current_temperature is None
         # target_temperature returns a default value (not None) when data is None
-        target = climate.target_temperature
+        target = climate.native_target_temperature
         assert target is None or isinstance(target, (int, float))
 
     def test_cl_temperature_with_invalid_data(self, mock_coordinator_error, config_entry):
@@ -160,7 +160,7 @@ class TestClimateErrorHandling:
         )
 
         # Should handle gracefully (may return None or 0)
-        temp = climate.current_temperature
+        temp = climate.native_current_temperature
         assert temp is None or temp == 0
 
     def test_climate_target_temperature_with_lowercase_field(
@@ -185,8 +185,8 @@ class TestClimateErrorHandling:
         )
 
         # Should read 25.0°C from lowercase field, not fallback to default 28.0°C
-        assert climate.target_temperature == 25.0, (
-            f"Expected 25.0°C from heater_target_temp, got {climate.target_temperature}°C"
+        assert climate.native_target_temperature == 25.0, (
+            f"Expected 25.0°C from heater_target_temp, got {climate.native_target_temperature}°C"
         )
 
     def test_climate_target_temperature_with_uppercase_field(
@@ -205,7 +205,7 @@ class TestClimateErrorHandling:
             climate_type="HEATER",
         )
 
-        assert climate.target_temperature == 26.0
+        assert climate.native_target_temperature == 26.0
 
     def test_climate_target_temperature_fallback_to_set_temp(
         self, mock_coordinator_error, config_entry
@@ -223,7 +223,7 @@ class TestClimateErrorHandling:
             climate_type="HEATER",
         )
 
-        assert climate.target_temperature == 27.0
+        assert climate.native_target_temperature == 27.0
 
     def test_climate_target_temperature_is_none_when_all_missing(
         self, mock_coordinator_error, config_entry
@@ -246,7 +246,7 @@ class TestClimateErrorHandling:
             climate_type="HEATER",
         )
 
-        assert climate.target_temperature is None
+        assert climate.native_target_temperature is None
 
     def test_climate_hvac_action_with_errors(self, mock_coordinator_error, config_entry):
         """Test climate HVAC action calculation with errors."""
@@ -487,6 +487,6 @@ class TestEntityErrorStates:
         # Should handle None values gracefully
         assert cover.is_open is False  # Safe default
         # target_temperature falls back to DEFAULT_TARGET_TEMP (28.0) when key is null
-        assert climate.target_temperature is None or isinstance(
-            climate.target_temperature, (int, float)
+        assert climate.native_target_temperature is None or isinstance(
+            climate.native_target_temperature, (int, float)
         )

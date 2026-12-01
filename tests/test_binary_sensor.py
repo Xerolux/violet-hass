@@ -15,7 +15,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from homeassistant.components.binary_sensor import BinarySensorEntityDescription
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.violet_pool_controller.binary_sensor import (
     VioletBinarySensor,

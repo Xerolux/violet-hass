@@ -4,7 +4,7 @@ import pytest
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.exceptions import Unauthorized
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
+from pytest_homeassistant.common import MockConfigEntry, MockUser
 
 from custom_components.violet_pool_controller.const import DOMAIN
 from custom_components.violet_pool_controller.runtime_data import VioletRuntimeData

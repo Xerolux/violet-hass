@@ -9,7 +9,7 @@ configuration". Values are now clamped into the supported range instead.
 from __future__ import annotations
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.violet_pool_controller import _extract_config, _validate_config
 from custom_components.violet_pool_controller.config_flow_utils.constants import (

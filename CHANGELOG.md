@@ -17,6 +17,46 @@ anyone there either.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.0 (2026-12-01)
+
+The minimum supported Home Assistant version is now **2026.11.0**, and the
+cover finally moves again.
+
+### Breaking
+
+- **Home Assistant 2026.11.0 or newer is required.** The integration now
+  targets the 2026.11 APIs directly: sub-devices register as child devices
+  through `async_get_or_create_child`/`ChildDeviceInfo` (installations set up
+  before 2026.9 migrate in place on the next setup), the climate entities use
+  the native temperature API, and schemas are built with probatio, the schema
+  engine Home Assistant has shipped since 2026.9. All runtime compatibility
+  branches for Home Assistant 2026.8–2026.10 have been removed. On 2026.11
+  every supported installation installs through the built-in Marketplace; the
+  separate HACS instructions only applied to releases below the new floor and
+  have been retired from the documentation.
+
+### Fixes
+
+- **Cover commands are sent in the firmware's own grammar and work again.**
+  The cover entity's OPEN/CLOSE/STOP commands were rejected by the controller
+  with `ERROR I DON'T KNOW THIS OUTPUT WRONG SPELLING OR NOT SUPPORTED` (the
+  log showed "Cover command 'OPEN'/'CLOSE' may have failed"): the generic
+  four-field form `COVER_OPEN,PUSH,0,0` was sent where the controller expects
+  the bare function name `COVER_OPEN`. Fixed in the API package
+  ([violet-poolController-api 0.0.41](https://github.com/Xerolux/violet-poolController-api/releases/tag/v0.0.41)),
+  which this release pins.
+
+### Development
+
+- **The test harness moved from `pytest-homeassistant-custom-component` to
+  Home Assistant's own `pytest-homeassistant`.** The third-party harness's
+  last release covers Home Assistant 2026.10.4 and its README declares the
+  package broken; Home Assistant core now publishes the replacement itself.
+  The 62 test modules were moved over, the CI lanes now test 2026.11.3
+  (current) and 2026.11.0 (floor), and `pytest.ini` disables the respx plugin
+  as the new harness requires. A local checkout must uninstall the old
+  harness first — the two packages supply overlapping fixtures.
+
 ## Version 2.7.7 (2026-11-04)
 
 Review feedback from the HACS submission.

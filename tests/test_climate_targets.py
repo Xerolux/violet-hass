@@ -15,7 +15,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from homeassistant.components.climate import HVACAction, HVACMode
 from homeassistant.exceptions import ServiceValidationError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from violet_poolcontroller_api import SETPOINT_RANGES
 
 from custom_components.violet_pool_controller.climate import (
@@ -85,25 +85,25 @@ class TestTargetTemperatureIsReal:
         """38 °C used to be replaced by a fabricated 28 °C."""
         entity = _climate(hass, "HEATER", {"HEATER": "1", "HEATER_set_temp": 38})
 
-        assert entity.target_temperature == 38.0
+        assert entity.native_target_temperature == 38.0
 
     def test_solar_setpoint_above_the_old_range(self, hass) -> None:
         """The solar absorber goes higher than the old 40 °C cap."""
         entity = _climate(hass, "SOLAR", {"SOLAR": "1", "SOLAR_maxtemp": 48})
 
-        assert entity.target_temperature == 48.0
+        assert entity.native_target_temperature == 48.0
 
     def test_unknown_setpoint_is_unknown(self, hass) -> None:
         """No setpoint field means unknown, not 28 °C."""
         entity = _climate(hass, "HEATER", {"HEATER": "1"})
 
-        assert entity.target_temperature is None
+        assert entity.native_target_temperature is None
 
     def test_no_data_is_unknown(self, hass) -> None:
         """An unreachable controller reports nothing at all."""
         entity = _climate(hass, "HEATER", None)
 
-        assert entity.target_temperature is None
+        assert entity.native_target_temperature is None
 
 
 class TestSetTemperature:

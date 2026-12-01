@@ -12,7 +12,7 @@ It depends on a separate API client package.
    - Rate limiting, circuit breaker, input sanitization
    - No HA dependencies, usable standalone
    - **Home Assistant installs it from `manifest.json`'s `requirements` list**
-     (`violet-poolController-api>=0.0.40`); `requirements.txt` is the
+     (`violet-poolController-api>=0.0.41`); `requirements.txt` is the
      development mirror of that list, not what HA reads
 
 2. **`custom_components/violet_pool_controller/`** - Home Assistant custom integration (HACS)
@@ -22,10 +22,10 @@ It depends on a separate API client package.
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for full structure overview.
 **🔒 Security Model**: See [SECURITY.md](./SECURITY.md) for detailed security architecture and compliance.
 
-**Current Integration Version**: `2.7.7` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
-**Current API Version**: `0.0.40` (defined in the [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) repository; pinned in `manifest.json`, mirrored in `requirements.txt`)
-**Minimum Home Assistant Version**: `2026.8.0` (defined in `hacs.json`)
-**Minimum Python Version**: Home Assistant runtime is managed by HA 2026.8.0+; standalone API package supports `>=3.12`
+**Current Integration Version**: `2.8.0` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
+**Current API Version**: `0.0.41` (defined in the [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) repository; pinned in `manifest.json`, mirrored in `requirements.txt`)
+**Minimum Home Assistant Version**: `2026.11.0` (defined in `hacs.json`)
+**Minimum Python Version**: Home Assistant runtime is managed by HA 2026.11.0+; standalone API package supports `>=3.12`
 
 ## Development Commands
 
@@ -121,7 +121,7 @@ are *not* tests and are not collected by pytest. Each reads `VIOLET_HOST`,
 
 - **`__init__.py`** - Integration entry point. Handles setup, config entry migration, platform loading, and service registration. Loads these 10 platforms: `sensor`, `binary_sensor`, `switch`, `climate`, `cover`, `number`, `select`, `light`, `update`, `button`.
 
-- **API package** (`violet-poolController-api>=0.0.40` on PyPI) - The HTTP client and low-level utilities live in the standalone repo [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) and are published to PyPI. **Home Assistant installs it from the `requirements` list in `manifest.json`**; `requirements.txt` is the development mirror. Provides:
+- **API package** (`violet-poolController-api>=0.0.41` on PyPI) - The HTTP client and low-level utilities live in the standalone repo [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) and are published to PyPI. **Home Assistant installs it from the `requirements` list in `manifest.json`**; `requirements.txt` is the development mirror. Provides:
   - `VioletPoolAPI` class - rate-limited HTTP client with retry/backoff
   - `VioletPoolAPIError` exception hierarchy
   - `InputSanitizer` - XSS/injection/path-traversal protection
@@ -554,6 +554,7 @@ rather than all of them. `ls tests/test_*.py` is the current answer.
 [pytest]
 asyncio_mode = auto
 asyncio_default_fixture_loop_scope = function
+addopts = -p no:socket -p no:respx
 ```
 
 ### CI/CD Testing
@@ -563,12 +564,13 @@ GitHub workflow `.github/workflows/validate.yml` runs:
 - Ruff linting on Python 3.12, 3.13 and 3.14 (the 3.12/3.13 legs are
   lint-only - they cannot install Home Assistant, which needs 3.14)
 - Mypy type checking and the full pytest suite on Python 3.14
-- Fixed Home Assistant lanes: 2026.10.4 (harness 0.13.375, lint/types/tests)
-  and 2026.8.3 (harness 0.13.357, tests), constrained by
-  `requirements-ha-current.txt` and `requirements-ha-min.txt`.
+- Fixed Home Assistant lanes: 2026.11.3 (harness `pytest-homeassistant`
+  2026.11.3, lint/types/tests) and 2026.11.0 (harness 2026.11.0, tests),
+  constrained by `requirements-ha-current.txt` and `requirements-ha-min.txt`.
 - `tox -e py314` runs current stable; `tox -e ha-min` runs the supported floor.
-- Schema imports go through `.validation.vol`: Probatio when available,
-  voluptuous on older HA. Static types follow the current stable lane.
+- Schema imports go through `.validation.vol`, which imports probatio
+  directly - the schema engine Home Assistant has used since 2026.9. Static
+  types follow the current stable lane.
 - Hassfest and HACS validation
 
 **Coverage**: the floor is `[tool.coverage.report] fail_under` in
@@ -795,16 +797,16 @@ auto-generated notes from the merged PRs.
 
 ### Dependency Management
 
-**pytest-homeassistant-custom-component**
-- **Repository:** https://github.com/MatthewFlamm/pytest-homeassistant-custom-component
-- **Policy:** Always use the latest version when available
-- **Reason:** Ensures compatibility with latest Home Assistant versions and Python versions
+**pytest-homeassistant**
+- **Repository:** https://github.com/home-assistant/core/tree/dev/packages/pytest-homeassistant (published on PyPI as `pytest-homeassistant`)
+- **Policy:** Always use the version matching the Home Assistant release under test; upgrade them together
+- **Reason:** Home Assistant core publishes this test harness itself. It replaced the third-party `pytest-homeassistant-custom-component` (MatthewFlamm), whose last release covers HA 2026.10.4 and whose README declares it broken; it must never be installed alongside this package because the two supply overlapping fixtures
 - **Update frequency:** Check for updates when:
   - New Home Assistant version is released
   - New Python version is released
   - CI/CD pipeline fails due to compatibility issues
-- **CI versions:** `0.13.375` (HA 2026.10.4) and `0.13.357` (HA 2026.8.3), pinned in the HA constraint files
-- **Update command:** `pip install --upgrade pytest-homeassistant-custom-component`
+- **CI versions:** `2026.11.3` (HA 2026.11.3) and `2026.11.0` (HA 2026.11.0), pinned in the HA constraint files
+- **Update command:** `pip install --upgrade pytest-homeassistant`
 
 ### Code Style
 
@@ -909,13 +911,13 @@ Located in `.github/workflows/` (5 workflows):
 
 **What Home Assistant installs** (from `custom_components/violet_pool_controller/manifest.json`,
 `requirements`):
-- `violet-poolController-api>=0.0.40` - the API client, from PyPI. `aiohttp`
+- `violet-poolController-api>=0.0.41` - the API client, from PyPI. `aiohttp`
   and `voluptuous` come from Home Assistant itself and are not declared here.
 
 **Development mirror** (`requirements.txt`, two lines - this is *not* what HA
 reads):
-- `homeassistant>=2026.8.0`
-- `violet-poolController-api>=0.0.40`
+- `homeassistant>=2026.11.0`
+- `violet-poolController-api>=0.0.41`
 
 **Development tools** (`requirements-dev.txt` - **the single source of truth
 for these floors**; `tox.ini` installs this file rather than repeating them,
@@ -925,7 +927,7 @@ and `pyproject.toml` has no `dev` extra):
 - `pytest>=9.0.3` - Test framework
 - `pytest-cov>=7.1.0` - Coverage plugin
 - `pytest-asyncio>=1.3.0` - Async test support
-- `pytest-homeassistant-custom-component>=0.13.357` - HA test helpers
+- `pytest-homeassistant>=2026.11.0` - HA test helpers (Home Assistant's own harness)
 - `zeroconf` - imported directly by the discovery tests
 
 ## Important Notes
@@ -961,7 +963,7 @@ and `pyproject.toml` has no `dev` extra):
 
 8. **Code Quality**: Always run `ruff check --fix` before committing. The integration maintains 0 ruff errors and 0 mypy errors; both are enforced by CI.
 
-9. **Home Assistant Compatibility**: Integration requires HA 2026.8.0+. That floor is what lets the device registry code target one API instead of branching: 2026.8 scoped identifiers to the config entry, replaced `via_device` with `via_device_id` and gave a device a single `config_entry_id`. Compatibility branches cover child devices (2026.9+), typed device-info objects (2026.11+) and native climate temperatures (2026.11+). The HA runtime Python version is managed by Home Assistant; the standalone API package supports Python 3.12+. Use modern type annotations (`X | None` not `Optional[X]`) and `collections.abc` imports.
+9. **Home Assistant Compatibility**: Integration requires HA 2026.11.0+. That floor is what lets the code target one API instead of branching: 2026.8 scoped device identifiers to the config entry and gave a device a single `config_entry_id`, 2026.9 introduced child devices (the sub-devices in `device_hierarchy.py` register through `async_get_or_create_child` and `ChildDeviceInfo`), and 2026.11 brought native climate temperatures and made probatio the schema engine. Installations set up before 2026.9 migrate to child devices in place on the next setup. The HA runtime Python version is managed by Home Assistant; the standalone API package supports Python 3.12+. Use modern type annotations (`X | None` not `Optional[X]`) and `collections.abc` imports.
 
 10. **Recovery Behavior**: There is no recovery loop in this repository. Read
     retries (exponential backoff capped at 30 s, `CONF_RETRY_ATTEMPTS`

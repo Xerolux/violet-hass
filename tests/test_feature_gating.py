@@ -10,7 +10,7 @@ deselecting the DMX *sensors* never touched the scene lights.
 from __future__ import annotations
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.violet_pool_controller import async_migrate_entry
 from custom_components.violet_pool_controller.const import (

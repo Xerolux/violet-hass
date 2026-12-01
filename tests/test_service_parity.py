@@ -15,10 +15,10 @@ from pathlib import Path
 
 import homeassistant.helpers.config_validation as cv
 import pytest
-import voluptuous as vol
 import yaml
 
 from custom_components.violet_pool_controller.service_schemas import get_service_schemas
+from custom_components.violet_pool_controller.validation import vol
 
 COMPONENT_DIR = Path(__file__).parent.parent / "custom_components" / "violet_pool_controller"
 SERVICES_YAML = COMPONENT_DIR / "services.yaml"

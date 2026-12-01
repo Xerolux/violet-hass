@@ -15,7 +15,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from violet_poolcontroller_api.api import VioletPoolAPI
 
 from custom_components.violet_pool_controller.const import (

@@ -20,18 +20,16 @@ def _config_entry_ids(device: object) -> tuple[str, ...]:
 
     Home Assistant 2026.8 restricted a device to a single config entry and
     deprecated ``DeviceEntry.config_entries`` in favour of
-    ``DeviceEntry.config_entry_id``; 2026.9 warns about the old attribute. The
-    integration supports Home Assistant from 2026.1, so read whichever the
-    running release provides.
+    ``DeviceEntry.config_entry_id``, which every supported release provides.
 
-    The parameter is untyped on purpose: a registry lookup returns a plain
-    ``DeviceEntry`` before 2026.9 and ``DeviceEntry | ChildDeviceEntry`` from
-    2026.9 on, and only the two attributes read below are needed from either.
+    The parameter is untyped on purpose: a registry lookup returns
+    ``DeviceEntry | ChildDeviceEntry``, and only this one attribute is needed
+    from either.
     """
     entry_id = getattr(device, "config_entry_id", None)
     if entry_id is not None:
         return (entry_id,)
-    return tuple(getattr(device, "config_entries", ()))
+    return ()
 
 
 class VioletServiceManager:
