@@ -98,12 +98,12 @@ jobs:
             allow-prereleases: false
           - python-version: '3.14'
             tox-env: py314
-            label: HA 2026.10.4, lint, types and tests
+            label: HA 2026.11.3, lint, types and tests
             allow-prereleases: false
 
           - python-version: '3.14'
             tox-env: ha-min
-            label: HA 2026.8.3 tests
+            label: HA 2026.11.0 tests
             allow-prereleases: false
 
     steps:

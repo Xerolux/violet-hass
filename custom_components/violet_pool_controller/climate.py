@@ -149,9 +149,6 @@ class VioletClimateEntity(VioletPoolControllerEntity, ClimateEntity):
     """Climate Entity - FULLY PROTECTED & THREAD-SAFE VERSION."""
 
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    if not hasattr(ClimateEntity, "native_current_temperature"):
-        # HA 2026.8-2026.10 needs the legacy API; 2026.11 warns on it.
-        _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT, HVACMode.AUTO]
     _attr_min_temp = DEFAULT_MIN_TEMP
@@ -302,10 +299,6 @@ class VioletClimateEntity(VioletPoolControllerEntity, ClimateEntity):
     def native_target_temperature(self) -> float | None:
         """Return target temperature."""
         return self._get_target_temperature()
-
-    if not hasattr(ClimateEntity, "native_current_temperature"):
-        current_temperature = native_current_temperature
-        target_temperature = native_target_temperature
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

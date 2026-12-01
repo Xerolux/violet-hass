@@ -85,7 +85,7 @@ def test_blueprint_requires_the_supported_home_assistant(path: Path) -> None:
     """A blueprint must not import into a Home Assistant the integration needs.
 
     These blueprints declared ``min_version: "2024.6.0"`` while the integration
-    requires 2026.8.0 (see hacs.json), so Home Assistant happily imported an
+    requires 2026.11.0 (see hacs.json), so Home Assistant happily imported an
     automation for entities that could never exist on that install.
     """
     required = _minimum_home_assistant_version()

@@ -24,7 +24,7 @@ class TestTypeHints:
     @pytest.mark.asyncio
     async def test_cover_properties_return_bool(self):
         """Test that cover properties return boolean values."""
-        from pytest_homeassistant_custom_component.common import MockConfigEntry
+        from pytest_homeassistant.common import MockConfigEntry
 
         # Mock coordinator
         class MockCoordinator:

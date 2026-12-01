@@ -35,22 +35,23 @@
 
 | Anforderung | Mindest | Empfohlen |
 |-------------|---------|-----------|
-| Integration | 2.7.7 | 2.7.7 (aktuelles Release) |
-| Home Assistant | 2026.8.0 | 2026.10.x (aktuell) |
-| Python | Wird von Home Assistant 2026.8.0+ bereitgestellt | Von Home Assistant verwaltet |
+| Integration | 2.8.0 | 2.8.0 (aktuelles Release) |
+| Home Assistant | 2026.11.0 | 2026.11.x (aktuell) |
+| Python | Wird von Home Assistant 2026.11.0+ bereitgestellt | Von Home Assistant verwaltet |
 | Netzwerk | Controller per HTTP erreichbar | Feste IP-Adresse (DHCP-Reservierung) |
-| Marketplace / HACS | Ab HA 2026.11 integriert | Marketplace; HACS unter HA 2026.8–2026.10 |
+| Marketplace | Ab HA 2026.11 integriert | Marketplace |
 | Speicher | <10 MB | – |
 
-> **Hinweis**: HA 2026.8 ist die Untergrenze, weil die hier genutzte
-> Device-Registry-API mit dieser Version eingeführt wurde. CI testet gegen
-> 2026.8.3 und 2026.10.4. Ab Home Assistant 2026.11 ist HACS als
-> **Marketplace** in Home Assistant integriert (**Einstellungen →
-> Marketplace**); HACS selbst lässt sich dann nicht mehr installieren.
+> **Hinweis**: HA 2026.11 ist die Untergrenze, weil die Integration deren APIs
+> direkt nutzt: Child Devices in der Device Registry und die nativen
+> Climate-Temperaturen. CI testet gegen 2026.11.0 und 2026.11.3. Ab Home
+> Assistant 2026.11 ist HACS als **Marketplace** in Home Assistant integriert
+> (**Einstellungen → Marketplace**); HACS selbst lässt sich dann nicht mehr
+> installieren.
 
 ---
 
-## Methode 1: Marketplace (ab Home Assistant 2026.11, Empfohlen)
+## Methode 1: Marketplace (Empfohlen)
 
 Ab Home Assistant 2026.11 ist der Marketplace Teil von Home Assistant – es
 muss nichts mehr heruntergeladen oder eingerichtet werden. Er nutzt denselben
@@ -83,51 +84,9 @@ Katalog und dieselbe `hacs.json` wie bisher HACS.
 
 ---
 
-## Methode 2: HACS (Home Assistant 2026.8–2026.10)
+## Methode 2: Manuelle Installation
 
-Unter Home Assistant-Versionen vor 2026.11 ermöglicht HACS (Home Assistant
-Community Store) einfache Installation und automatische Updates. Ein späteres
-Upgrade auf 2026.11 ist nahtlos: der Marketplace übernimmt automatisch,
-Installationen und benutzerdefinierte Repositories bleiben erhalten.
-
-### Schritt 1: HACS installieren (falls noch nicht vorhanden)
-
-Falls HACS noch nicht installiert ist, folge der [offiziellen HACS-Installationsanleitung](https://hacs.xyz/docs/use/download/download/).
-
-### Schritt 2: Integration finden und installieren
-
-1. Öffne **HACS** in Home Assistant und suche nach **"Violet Pool Controller"**
-2. Klicke auf die Karte und dann auf **"Herunterladen"**
-3. Bestätige die Installation
-
-> **Noch nicht gelistet?** Einmalig als benutzerdefiniertes Repository
-> hinzufügen: **drei Punkte (⋮)** oben rechts → **"Benutzerdefinierte
-> Repositories"** → **Repository-URL**: `https://github.com/Xerolux/violet-hass`,
-> **Kategorie**: `Integration` → **"Hinzufügen"**.
-
-### Schritt 3: Home Assistant neu starten
-
-```
-Einstellungen → System → Neustart → Home Assistant neu starten
-```
-
-Oder per Docker:
-```bash
-docker restart homeassistant
-```
-
-### Schritt 4: Integration hinzufügen
-
-1. Gehe zu **Einstellungen → Geräte & Dienste**
-2. Klicke auf **"+ Integration hinzufügen"**
-3. Suche nach **"Violet Pool Controller"**
-4. Folge dem [Setup-Assistenten](#setup-assistent)
-
----
-
-## Methode 3: Manuelle Installation
-
-Für Benutzer ohne Marketplace/HACS oder Entwickler.
+Für Benutzer ohne Marketplace oder Entwickler.
 
 ### Option A: Via Git
 
@@ -297,21 +256,13 @@ Oder direkt: **Entwicklerwerkzeuge → Status** → nach `violet_pool_controller
 
 ## Deinstallation
 
-### Über den Marketplace (ab HA 2026.11)
+### Über den Marketplace
 
 1. **Einstellungen → Marketplace → Violet Pool Controller**
 2. Wähle oben rechts die **drei Punkte (⋮)** und dann **"Deinstallieren"**
 3. Falls die Integration noch eingerichtet ist, das Setup entfernen
    (**Einstellungen → Geräte & Dienste**)
 4. Home Assistant neu starten
-
-### Mit HACS (HA 2026.8–2026.10)
-
-1. **HACS → Integrationen → Violet Pool Controller**
-2. Klicke auf **"Entfernen"**
-3. Gehe zu **Einstellungen → Geräte & Dienste**
-4. Entferne die Violet Pool Controller Integration
-5. Home Assistant neu starten
 
 ### Manuell
 
@@ -329,17 +280,11 @@ docker restart homeassistant  # oder über HA-UI
 
 ## Upgrade von einer älteren Version
 
-### Über den Marketplace (Automatisch, ab HA 2026.11)
+### Über den Marketplace (Automatisch)
 
 1. **Einstellungen → Updates** → "Violet Pool Controller" → **"Update"**
    (oder das Repository unter **Einstellungen → Marketplace** öffnen)
 2. Home Assistant neu starten (ein Repair erinnert dich)
-3. Bei Breaking Changes: Integrations-Config prüfen
-
-### Mit HACS (Automatisch, HA 2026.8–2026.10)
-
-1. **HACS → Integrationen** → "Violet Pool Controller" → **"Update"**
-2. Home Assistant neu starten
 3. Bei Breaking Changes: Integrations-Config prüfen
 
 ### Manuell

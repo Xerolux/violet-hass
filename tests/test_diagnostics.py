@@ -14,7 +14,7 @@ from unittest.mock import MagicMock
 import pytest
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.violet_pool_controller.const import (
     CONF_API_URL,

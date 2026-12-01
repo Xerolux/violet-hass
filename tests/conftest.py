@@ -1,7 +1,7 @@
 """Pytest configuration and fixtures for Violet Pool Controller tests.
 
 The suite runs against the real Home Assistant test harness
-(``pytest-homeassistant-custom-component``) and the real
+(``pytest-homeassistant``) and the real
 ``violet-poolController-api`` package. Both are installed by
 ``requirements-dev.txt``; if either is missing, the run stops instead of
 silently falling back to stubs. A stubbed run would report green while
@@ -36,14 +36,14 @@ def _require(module: str, hint: str) -> None:
 
 
 _require("homeassistant", "Home Assistant")
-_require("pytest_homeassistant_custom_component", "pytest-homeassistant-custom-component")
+_require("pytest_homeassistant", "pytest-homeassistant")
 _require("violet_poolcontroller_api", "The violet-poolController-api package")
 
 
 def pytest_runtest_teardown(item: pytest.Item) -> None:
     """Undo the harness's per-test socket guard.
 
-    pytest-homeassistant-custom-component calls
+    pytest-homeassistant calls
     ``pytest_socket.disable_socket(allow_unix_socket=True)`` from its own
     ``pytest_runtest_setup`` hook. ``disable_socket`` installs a guard by
     subclassing whatever ``socket.socket`` currently is - so every call adds
@@ -73,7 +73,7 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
 
 def pytest_configure(config: pytest.Config) -> None:
     """Configure pytest with custom settings."""
-    # Windows only: pytest-homeassistant-custom-component calls
+    # Windows only: pytest-homeassistant calls
     # ``pytest_socket.disable_socket(allow_unix_socket=True)`` from its
     # ``pytest_runtest_setup`` hook. AF_UNIX does not exist on Windows, so
     # asyncio's ProactorEventLoop cannot create its self-pipe and every test
@@ -113,6 +113,6 @@ def pytest_fixture_setup(fixturedef: pytest.FixtureDef, request: pytest.FixtureR
 
 
 # NOTE: The hass / device_registry / entity_registry fixtures are provided by
-# pytest-homeassistant-custom-component. Do not redefine them here - a local
+# pytest-homeassistant. Do not redefine them here - a local
 # override shadows the real fixtures and breaks every test that depends on a
 # functioning HomeAssistant instance.

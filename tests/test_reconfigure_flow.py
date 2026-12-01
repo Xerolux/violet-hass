@@ -5,7 +5,6 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -16,6 +15,7 @@ from custom_components.violet_pool_controller.const import (
     CONF_USE_SSL,
     CONF_USERNAME,
 )
+from custom_components.violet_pool_controller.validation import vol
 
 
 class TestReconfigureFlow:
@@ -661,7 +661,7 @@ class TestReconfigureConnectionHardening:
 @pytest.mark.parametrize("new_host, expected_reloads", [("192.0.2.20", 1), ("192.0.2.10", 0)])
 async def test_reconfigure_listener_owns_reload(hass, new_host, expected_reloads):
     """A loaded entry reloads once for a new connection, never for polling alone."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.violet_pool_controller import (
         _structural_options,

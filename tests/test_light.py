@@ -19,7 +19,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from homeassistant.components.light import LightEntityDescription
 from homeassistant.const import Platform
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 import custom_components.violet_pool_controller.light as light_module
 from custom_components.violet_pool_controller.const import (
