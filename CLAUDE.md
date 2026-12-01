@@ -22,7 +22,7 @@ It depends on a separate API client package.
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for full structure overview.
 **🔒 Security Model**: See [SECURITY.md](./SECURITY.md) for detailed security architecture and compliance.
 
-**Current Integration Version**: `2.8.0` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
+**Current Integration Version**: `2.8.1` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
 **Current API Version**: `0.0.41` (defined in the [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) repository; pinned in `manifest.json`, mirrored in `requirements.txt`)
 **Minimum Home Assistant Version**: `2026.11.0` (defined in `hacs.json`)
 **Minimum Python Version**: Home Assistant runtime is managed by HA 2026.11.0+; standalone API package supports `>=3.12`
@@ -154,6 +154,12 @@ are *not* tests and are not collected by pytest. Each reads `VIOLET_HOST`,
   - Multi-controller support
 
 #### Utility & Support Modules
+
+- **`compat.py`** - Resolves Home Assistant's "no name set" sentinel without
+  touching a deprecated alias: `Undefined` on HA Core 2026.12+, `UNDEFINED`
+  on older cores (which do not warn). Follows the same pattern as
+  `validation.py`: one small module per Home Assistant API transition that
+  the minimum supported release has not reached yet.
 
 - **`error_codes.py`** - Comprehensive error code mappings:
   - Maps controller error codes to human-readable messages
@@ -637,6 +643,7 @@ violet-hass/
 │       ├── dosing_channel.py         # Active dosing channel for setpoints
 │       ├── config_flow_support.py    # Config/options flow mixins
 │       ├── config_entry_helpers.py   # Config entry URL/migration helpers
+│       ├── compat.py                 # Cross-version HA sentinel resolution
 │       ├── runtime_data.py           # Per-entry runtime state (entry.runtime_data)
 │       ├── repairs.py                # Repair flows for fixable issues
 │       ├── safety_guard.py           # Cooldowns + restart-safe auto-stop

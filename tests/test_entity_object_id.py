@@ -13,13 +13,13 @@ from unittest.mock import MagicMock
 import pytest
 from homeassistant.components.sensor import SensorEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.helpers.typing import UNDEFINED
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+from custom_components.violet_pool_controller.compat import Undefined  # noqa: E402
 from custom_components.violet_pool_controller.entity import (  # noqa: E402
     VioletPoolControllerEntity,
     strip_redundant_device_prefix,
@@ -80,8 +80,8 @@ def entity() -> VioletPoolControllerEntity:
 def unnamed_entity() -> VioletPoolControllerEntity:
     """Create a base entity whose description carries no name at all.
 
-    ``EntityDescription.name`` defaults to ``UNDEFINED``, so this is what any
-    description that simply omits ``name=`` looks like.
+    ``EntityDescription.name`` defaults to the "no name set" sentinel, so
+    this is what any description that simply omits ``name=`` looks like.
     """
     return _make_entity(
         SensorEntityDescription(
@@ -133,21 +133,21 @@ def test_nameless_entity_suggests_no_object_id(unnamed_entity):
     platform_data.default_language_platform_translations = {}
     _attach(unnamed_entity, platform_data)
 
-    # UNDEFINED means "no name of its own"; returning it verbatim would produce
-    # an entity_id like sensor.violet_pool_controller_undefinedtype_singleton.
+    # The sentinel means "no name of its own"; returning it verbatim would
+    # produce an entity_id named after the sentinel.
     assert unnamed_entity.suggested_object_id is None
 
 
 @pytest.mark.parametrize(
     "value",
-    [None, UNDEFINED],
+    [None, Undefined],
     ids=["none", "undefined"],
 )
 def test_name_sanitizer_passes_through_sentinels(value):
-    """``None`` and ``UNDEFINED`` must survive the prefix stripping untouched.
+    """``None`` and the sentinel must survive the prefix stripping untouched.
 
-    ``UNDEFINED`` is the default of ``EntityDescription.name``. Stringifying it
-    would name the entity "UndefinedType._singleton".
+    The sentinel is the default of ``EntityDescription.name``. Stringifying it
+    would name the entity after the sentinel.
     """
     assert strip_redundant_device_prefix(value, "Violet Pool Controller") is value
 

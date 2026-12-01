@@ -18,10 +18,10 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.typing import UNDEFINED, UndefinedType
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
+from .compat import Undefined
 from .const import RELABELLED_ENTITY_IDS
 from .device import VioletPoolDataUpdateCoordinator
 from .device_hierarchy import build_device_info
@@ -29,6 +29,12 @@ from .state_constants import ON_STATES, get_state_definition
 
 # CoordinatorEntity is generic in the type stubs but not subscriptable at runtime.
 if TYPE_CHECKING:
+    # Annotation-only import: resolved by static checkers against the minimum
+    # supported release, where the sentinel type is still spelled
+    # UndefinedType. Never imported at runtime, so it cannot trip the
+    # deprecation warning HA Core 2026.12+ logs for that alias.
+    from homeassistant.helpers.typing import UndefinedType
+
     _VioletCoordinatorEntity = CoordinatorEntity[VioletPoolDataUpdateCoordinator]
 else:
     _VioletCoordinatorEntity = CoordinatorEntity
@@ -236,13 +242,13 @@ def strip_redundant_device_prefix(
     name (for example ``Violet Pool Controller Beleuchtung``), the generated
     entity id becomes duplicated. Return only the entity-specific suffix.
 
-    ``None`` and ``UNDEFINED`` are passed through untouched. ``UNDEFINED`` is
-    Home Assistant's "no name set" sentinel and is the default of
-    ``EntityDescription.name``; stringifying it would name the entity
-    "UndefinedType._singleton" instead of letting Home Assistant fall back to
-    the device name.
+    ``None`` and the "no name set" sentinel are passed through untouched. The
+    sentinel is the default of ``EntityDescription.name``; stringifying it
+    would name the entity after the sentinel (``UndefinedType._singleton`` on
+    HA Core 2026.11) instead of letting Home Assistant fall back to the
+    device name.
     """
-    if name is None or name is UNDEFINED:
+    if name is None or name is Undefined:
         return name
 
     cleaned = str(name).strip()
@@ -309,10 +315,11 @@ class VioletPoolControllerEntity(_VioletCoordinatorEntity):
             getattr(coordinator.device, "device_name", None),
             getattr(coordinator.device, "controller_name", None),
         )
-        # UNDEFINED means the description carries no name. Leaving _attr_name
-        # unset then lets Home Assistant resolve the name normally (translation,
-        # device class, device name) instead of pinning it to the sentinel.
-        if sanitized_name is UNDEFINED:
+        # The sentinel means the description carries no name. Leaving
+        # _attr_name unset then lets Home Assistant resolve the name normally
+        # (translation, device class, device name) instead of pinning it to
+        # the sentinel.
+        if sanitized_name is Undefined:
             if translation_key:
                 self._attr_translation_key = translation_key
         elif translation_key:
@@ -467,16 +474,17 @@ class VioletPoolControllerEntity(_VioletCoordinatorEntity):
         except AttributeError:  # pragma: no cover - defensive across HA versions
             return self._english_fallback_object_id()
 
-        return None if name is UNDEFINED else name
+        return None if name is Undefined else name
 
     def _english_fallback_object_id(self) -> str | None:
         """Return the untranslated name defined in the entity description.
 
-        ``UNDEFINED`` means the entity has no name of its own, so it maps to
-        ``None`` rather than being stringified into the object id.
+        The "no name set" sentinel means the entity has no name of its own,
+        so it maps to ``None`` rather than being stringified into the object
+        id.
         """
         name = getattr(self, "_attr_name", None) or getattr(self.entity_description, "name", None)
-        return None if name is UNDEFINED else name
+        return None if name is Undefined else name
 
     @property
     def device(self) -> Any:

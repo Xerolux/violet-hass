@@ -409,6 +409,7 @@ recent activity without touching the log configuration.
 |------|---------|
 | `device.py` | Device + Coordinator (core) |
 | `entity.py` | Base entity class |
+| `compat.py` | Cross-version resolution of HA's "no name set" sentinel |
 | `config_flow.py` | UI configuration |
 | `error_handler.py` | Error code mappings |
 | `service_*.py`, `service_mixins/` | Service implementations |
