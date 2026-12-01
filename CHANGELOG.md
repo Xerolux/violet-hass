@@ -17,6 +17,20 @@ anyone there either.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.1 (2026-12-01)
+
+### Fixes
+
+- **No more deprecation warnings for the undefined sentinel on Home Assistant
+  2026.12.** Home Assistant 2026.12 renamed its "no name set" sentinel to
+  `homeassistant.helpers.typing.Undefined` and deprecated the `UNDEFINED` and
+  `UndefinedType` aliases the integration imported, logging a warning per
+  restart on affected cores (removal announced for HA Core 2027.12). The
+  sentinel is now resolved once by the new `compat.py` module: the new name
+  when the installed core has it, the old one on Home Assistant 2026.11 and
+  older, where no deprecation exists. Identity semantics are unchanged —
+  entity names still fall back to the device name exactly as before.
+
 ## Version 2.8.0 (2026-12-01)
 
 The minimum supported Home Assistant version is now **2026.11.0**, and the
