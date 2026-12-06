@@ -1,10 +1,16 @@
 {
   "domain": "violet_pool_controller",
   "name": "Violet Pool Controller",
+  "categories": [
+    "water.pools_spas"
+  ],
   "codeowners": [
     "@xerolux"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "dependencies": [
     "repairs"
   ],

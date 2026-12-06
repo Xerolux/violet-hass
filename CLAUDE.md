@@ -25,6 +25,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for full structure overview.
 **Current Integration Version**: `2.8.1` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
 **Current API Version**: `0.0.41` (defined in the [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) repository; pinned in `manifest.json`, mirrored in `requirements.txt`)
 **Minimum Home Assistant Version**: `2026.11.0` (defined in `hacs.json`)
+**Marketplace catalog metadata**: `categories` (`water.pools_spas`) and `connectivity` (`network`) in `manifest.json`, validated by Hassfest and the HACS action; `hacs.json` is still required
 **Minimum Python Version**: Home Assistant runtime is managed by HA 2026.11.0+; standalone API package supports `>=3.12`
 
 ## Development Commands
@@ -583,7 +584,8 @@ GitHub workflow `.github/workflows/validate.yml` runs:
 - Schema imports go through `.validation.vol`, which imports probatio
   directly - the schema engine Home Assistant has used since 2026.9. Static
   types follow the current stable lane.
-- Hassfest and HACS validation
+- Hassfest and HACS validation, which also check the Marketplace catalog keys
+  (`categories`, `connectivity`) in `manifest.json`
 
 **Coverage**: the floor is `[tool.coverage.report] fail_under` in
 `pyproject.toml`. Raise it as tests are added; never lower it to make a build
