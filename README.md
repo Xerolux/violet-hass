@@ -96,7 +96,7 @@ The full documentation is available in the **[Wiki][wiki]**:
 
 ## 🔑 Requirements
 
-- Home Assistant **2026.11.0+** (tested against 2026.11.0 and 2026.11.3)
+- Home Assistant **2026.11.0+** (tested against 2026.11.0 and 2026.12.0)
 - Installation via the built-in **Marketplace** (Home Assistant 2026.11+)
 - Violet Pool Controller accessible on your local network
 - Python runtime managed by Home Assistant 2026.11.0+

@@ -18,7 +18,7 @@ A: Ja! Multi-Controller ist vollständig unterstützt. Einfach mehrere Integrati
 A: Ja! Lokale Kommunikation mit SSL/TLS-Optionen und Input-Sanitization gegen Injection-Angriffe.
 
 **F: Welche Home Assistant Version?**
-A: Minimum 2026.11.0. CI testet gegen 2026.11.0 und 2026.11.3.
+A: Minimum 2026.11.0. CI testet gegen 2026.11.0 und 2026.12.0.
 
 ---
 

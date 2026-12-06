@@ -22,7 +22,7 @@
   "requirements": [
     "violet-poolController-api>=0.0.41"
   ],
-  "version": "2.8.1",
+  "version": "2.8.2",
   "zeroconf": [
     {
       "type": "_http._tcp.local.",

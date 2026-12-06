@@ -17,6 +17,58 @@ anyone there either.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.2 (2026-12-06)
+
+Home Assistant 2026.12 compatibility, and documentation that matches the
+Marketplace which replaced HACS.
+
+### Fixes
+
+- **Type checking passes on Home Assistant 2026.12.** The `Undefined` sentinel
+  2026.12 introduced is final to `mypy`, and the resolver in `compat.py`
+  assigned it to a name twice: two type errors as soon as type checking runs
+  against that release, which the current CI lane does now. The sentinel is
+  resolved through an untyped interim instead, and the 2026.11 fallback is
+  read with `getattr` as well. Runtime behaviour is unchanged on 2026.11 and
+  2026.12; the deprecated aliases are still never touched on 2026.12.
+- **Device info tests use the dataclass API.** Home Assistant 2026.12
+  deprecates every dict-style use of `DeviceInfo` and `ChildDeviceInfo`
+  (removal announced for HA Core 2027.12) and rejects it in test code on the
+  spot: four tests in `test_device_hierarchy.py` failed on 2026.12.0 for that
+  reason, and nine reads in `test_device.py` still used the deprecated
+  access. All of them read attributes now, and the device hierarchy tests
+  build on a real `DeviceInfo` instead of a plain dict.
+
+### Marketplace
+
+- **Listed under Water → Pools & spas.** The manifest declares the
+  Marketplace category `water.pools_spas` and the connectivity `network`
+  (local network). The HACS validation in CI had been warning about the
+  missing category.
+- **README and wiki use the Marketplace links.** The "My Home Assistant"
+  button opens the repository through `marketplace_repository`, the
+  successor of the `hacs_repository` redirect. The steps to find and install
+  the repository are hidden on the Marketplace's repository page, where they
+  only repeated what the Install button does.
+- **Installation instructions follow the Marketplace.** They no longer tell
+  you to restart after installing: Home Assistant says so itself through a
+  repair when a restart is needed, for example after an update.
+- **The dashboard guide is Marketplace-only.** The HACS path it still
+  described was for Home Assistant 2026.8–2026.10, below the supported
+  minimum. Custom cards only need a browser reload, and every search term
+  in the card table opens your own Marketplace.
+- **Diagnostics no longer report a HACS version.** The exported diagnostic
+  log had a `HACS:` line that read `hass.data["hacs"]`; the Marketplace keeps
+  nothing there, so the lookup is gone.
+
+### Validation
+
+- CI runs the complete suite against fixed HA **2026.11.0** and **2026.12.0**
+  environments (harness `pytest-homeassistant` 2026.11.0 and 2026.12.0) and
+  checks the installed HA version explicitly. Type checking runs against
+  2026.12.0.
+- The minimum required HA version remains **2026.11.0**.
+
 ## Version 2.8.1 (2026-12-01)
 
 ### Fixes

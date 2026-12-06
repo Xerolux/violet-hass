@@ -35,8 +35,8 @@
 
 | Anforderung | Mindest | Empfohlen |
 |-------------|---------|-----------|
-| Integration | 2.8.1 | 2.8.1 (aktuelles Release) |
-| Home Assistant | 2026.11.0 | 2026.11.x (aktuell) |
+| Integration | 2.8.2 | 2.8.2 (aktuelles Release) |
+| Home Assistant | 2026.11.0 | 2026.12.x (aktuell) |
 | Python | Wird von Home Assistant 2026.11.0+ bereitgestellt | Von Home Assistant verwaltet |
 | Netzwerk | Controller per HTTP erreichbar | Feste IP-Adresse (DHCP-Reservierung) |
 | Marketplace | Ab HA 2026.11 integriert | Marketplace |
