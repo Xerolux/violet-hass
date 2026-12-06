@@ -9,10 +9,12 @@ five-minute-old values as fresh.
 import asyncio
 from unittest.mock import AsyncMock, Mock, patch
 
+import aiohttp
 import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from violet_poolcontroller_api.api import VioletPoolAPIError
 
+import custom_components.violet_pool_controller.compat as compat
 from custom_components.violet_pool_controller.device import VioletPoolControllerDevice
 from custom_components.violet_pool_controller.error_handler import ErrorType
 
@@ -448,3 +450,36 @@ class TestErrorHandlerAccessor:
         coordinator.device = device
 
         assert coordinator.error_handler is device.error_handler
+
+
+class TestUnreachableFailuresRaiseTheQuieterClass:
+    """A controller that cannot be reached fails differently from a bad answer.
+
+    Home Assistant 2026.12 introduced ``UpdateFailedUnreachable`` for polls
+    that fail because the device is unreachable - a device that was turned
+    off - which the coordinator logs at info instead of error level. Which
+    failures count is decided by the error classification, and the class
+    itself comes from the compat shim, so these tests hold on the 2026.11
+    floor as well, where the shim is plain ``UpdateFailed``.
+    """
+
+    def test_timeout_is_unreachable(self, device):
+        """A poll that timed out got no answer at all."""
+        error = device._record_failure("timeout", TimeoutError("Connection timeout"))
+
+        assert type(error) is compat.UpdateFailedUnreachable
+        assert isinstance(error, UpdateFailed)
+
+    def test_connection_error_is_unreachable(self, device):
+        """Connection refused or a DNS failure never reached the controller."""
+        error = device._record_failure(
+            "cannot connect", aiohttp.ClientError("Connection refused")
+        )
+
+        assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_unexpected_error_keeps_the_plain_class(self, device):
+        """Anything the controller did answer with stays an ordinary failure."""
+        error = device._record_failure("boom", ValueError("boom"))
+
+        assert type(error) is UpdateFailed

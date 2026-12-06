@@ -36,6 +36,7 @@ from violet_poolcontroller_api.api import (
 from violet_poolcontroller_api.readings import VioletReadings
 
 from .auth_guard import AuthReportingAPI
+from .compat import UpdateFailedUnreachable
 from .config_entry_helpers import (
     extract_api_host,
     get_entry_value,
@@ -79,12 +80,26 @@ from .const import (
     FIRMWARE_VERSION_REFRESH_FETCHES,
     MIN_SUPPORTED_POLLING_INTERVAL,
 )
-from .error_handler import EnhancedErrorHandler
+from .error_handler import EnhancedErrorHandler, ErrorType
 from .hardware_config import HardwareConfig
 
 _LOGGER = logging.getLogger(__name__)
 
 FAILURE_LOG_INTERVAL = 300  # Log repeated failures at most every 5 minutes
+
+# Error classifications that mean the controller was never reached: the poll
+# failed at the network level, not because the controller answered with
+# something the integration could not handle. Those failures raise the
+# unreachable subclass, which Home Assistant 2026.12 logs at info instead of
+# error level - a controller that was turned off is not an error worth the
+# log. Errors where the controller did answer (authentication, SSL, server,
+# rate limit) keep the plain UpdateFailed.
+_UNREACHABLE_ERROR_TYPES = frozenset(
+    {
+        ErrorType.NETWORK_ERROR,
+        ErrorType.TIMEOUT_ERROR,
+    }
+)
 
 
 def _clamp_polling_interval(seconds: Any) -> int:
@@ -480,7 +495,9 @@ class VioletPoolControllerDevice:
             err: The originating exception, if there was one.
 
         Returns:
-            The ``UpdateFailed`` the caller is expected to raise.
+            The ``UpdateFailed`` the caller is expected to raise: the
+            unreachable subclass on cores that have it when the controller
+            could not be reached at all, the plain class otherwise.
         """
         self._last_error = reason
         self._consecutive_failures += 1
@@ -488,7 +505,8 @@ class VioletPoolControllerDevice:
         # this new outage.
         self._recovery_logged = False
         self._system_health = max(0.0, 100.0 - (self._consecutive_failures * 20.0))
-        self._error_handler.record_error(self._error_handler.classify_error(err or Exception(reason)))
+        error_info = self._error_handler.classify_error(err or Exception(reason))
+        self._error_handler.record_error(error_info)
 
         message = f"Controller '{self.device_name}' update failed: {reason}"
 
@@ -531,6 +549,10 @@ class VioletPoolControllerDevice:
                 reason,
             )
 
+        if error_info.error_type in _UNREACHABLE_ERROR_TYPES:
+            # compat resolves the name to UpdateFailed itself on the 2026.11
+            # floor, so this changes nothing there.
+            return UpdateFailedUnreachable(message)
         return UpdateFailed(message)
 
     async def async_update(self) -> dict[str, Any]:

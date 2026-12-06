@@ -1,13 +1,22 @@
-"""Resolve Home Assistant's "no name set" sentinel without deprecated aliases.
+"""Resolve Home Assistant names the supported floor does not have yet.
 
-Home Assistant 2026.12 introduced ``homeassistant.helpers.typing.Undefined``
-and deprecated the ``UNDEFINED`` and ``UndefinedType`` aliases this
-integration used until then; both are scheduled for removal in HA Core
-2027.12. The minimum supported release, 2026.11, predates the new name, so
-the sentinel is resolved once at import time: the new name when the
-installed core has it, the old one otherwise. On cores that have both they
-spell the same object, and the deprecated aliases are only accessed on
-cores old enough not to warn about them.
+Two transitions live here, both from after Home Assistant 2026.11, the
+minimum this integration supports:
+
+- ``homeassistant.helpers.typing.Undefined``, introduced in HA Core 2026.12
+  together with the deprecation of the ``UNDEFINED`` and ``UndefinedType``
+  aliases this integration used until then (removal announced for HA Core
+  2027.12). The sentinel is resolved once at import time: the new name when
+  the installed core has it, the old one otherwise. On cores that have both
+  they spell the same object, and the deprecated aliases are only accessed
+  on cores old enough not to warn about them.
+
+- ``homeassistant.helpers.update_coordinator.UpdateFailedUnreachable``,
+  introduced in HA Core 2026.12 for polls that fail because the device or
+  service cannot be reached; the coordinator logs that subclass at info
+  instead of error level. On cores without it the name resolves to plain
+  ``UpdateFailed``, which is what the integration raised all along, so the
+  fallback changes nothing on the floor.
 
 Annotations keep using ``UndefinedType``, imported under ``TYPE_CHECKING``
 wherever it is needed: that import is invisible at runtime and resolves to
@@ -19,6 +28,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.helpers import typing as ha_typing
+from homeassistant.helpers import update_coordinator as ha_coordinator
 
 if TYPE_CHECKING:
     # Static type of the sentinel: the enum on HA Core 2026.11, an alias of
@@ -41,4 +51,11 @@ if _resolved is None:  # HA Core 2026.11 and older
     _resolved = getattr(ha_typing, "UNDEFINED")
 Undefined = cast("UndefinedType", _resolved)
 
-__all__ = ["Undefined"]
+# What a poll that cannot reach the controller raises. On HA Core 2026.11
+# the class does not exist; raising UpdateFailed is exactly what the
+# integration did before, so that is the fallback.
+UpdateFailedUnreachable = getattr(
+    ha_coordinator, "UpdateFailedUnreachable", ha_coordinator.UpdateFailed
+)
+
+__all__ = ["Undefined", "UpdateFailedUnreachable"]

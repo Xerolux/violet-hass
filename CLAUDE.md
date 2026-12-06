@@ -162,11 +162,14 @@ are *not* tests and are not collected by pytest. Each reads `VIOLET_HOST`,
 
 #### Utility & Support Modules
 
-- **`compat.py`** - Resolves Home Assistant's "no name set" sentinel without
-  touching a deprecated alias: `Undefined` on HA Core 2026.12+, `UNDEFINED`
-  on older cores (which do not warn). Follows the same pattern as
-  `validation.py`: one small module per Home Assistant API transition that
-  the minimum supported release has not reached yet.
+- **`compat.py`** - Resolves Home Assistant names the supported floor does not
+  have yet: the "no name set" sentinel (`Undefined` on HA Core 2026.12+,
+  `UNDEFINED` on older cores, which do not warn - no deprecated alias is ever
+  touched on a core that warns) and `UpdateFailedUnreachable` for polls that
+  cannot reach the controller (falls back to plain `UpdateFailed` on older
+  cores, which is what was raised before). Same pattern as `validation.py`:
+  a small module for Home Assistant API transitions the minimum supported
+  release has not reached.
 
 - **`error_codes.py`** - Comprehensive error code mappings:
   - Maps controller error codes to human-readable messages
@@ -651,7 +654,7 @@ violet-hass/
 │       ├── dosing_channel.py         # Active dosing channel for setpoints
 │       ├── config_flow_support.py    # Config/options flow mixins
 │       ├── config_entry_helpers.py   # Config entry URL/migration helpers
-│       ├── compat.py                 # Cross-version HA sentinel resolution
+│       ├── compat.py                 # Cross-version HA name resolution
 │       ├── runtime_data.py           # Per-entry runtime state (entry.runtime_data)
 │       ├── repairs.py                # Repair flows for fixable issues
 │       ├── safety_guard.py           # Cooldowns + restart-safe auto-stop
