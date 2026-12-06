@@ -90,6 +90,12 @@ pytest tests/test_api.py::test_function_name -v
 ```
 
 **Test Configuration** (`pytest.ini`):
+> **Note:** `pytest` needs Linux or WSL. The official harness
+> (`pytest-homeassistant`) imports `fcntl`, which Windows does not provide, so
+> a native Windows run fails at collection with
+> `ModuleNotFoundError: No module named 'fcntl'`. `ruff` and `mypy` work on
+> Windows because they do not import Home Assistant at runtime.
+
 - `asyncio_mode = auto` - Automatic async/await handling
 - `asyncio_default_fixture_loop_scope = function` - Isolated event loops per test
 
@@ -570,8 +576,8 @@ GitHub workflow `.github/workflows/validate.yml` runs:
 - Ruff linting on Python 3.12, 3.13 and 3.14 (the 3.12/3.13 legs are
   lint-only - they cannot install Home Assistant, which needs 3.14)
 - Mypy type checking and the full pytest suite on Python 3.14
-- Fixed Home Assistant lanes: 2026.11.3 (harness `pytest-homeassistant`
-  2026.11.3, lint/types/tests) and 2026.11.0 (harness 2026.11.0, tests),
+- Fixed Home Assistant lanes: 2026.12.0 (harness `pytest-homeassistant`
+  2026.12.0, lint/types/tests) and 2026.11.0 (harness 2026.11.0, tests),
   constrained by `requirements-ha-current.txt` and `requirements-ha-min.txt`.
 - `tox -e py314` runs current stable; `tox -e ha-min` runs the supported floor.
 - Schema imports go through `.validation.vol`, which imports probatio
@@ -812,7 +818,7 @@ auto-generated notes from the merged PRs.
   - New Home Assistant version is released
   - New Python version is released
   - CI/CD pipeline fails due to compatibility issues
-- **CI versions:** `2026.11.3` (HA 2026.11.3) and `2026.11.0` (HA 2026.11.0), pinned in the HA constraint files
+- **CI versions:** `2026.12.0` (HA 2026.12.0) and `2026.11.0` (HA 2026.11.0), pinned in the HA constraint files
 - **Update command:** `pip install --upgrade pytest-homeassistant`
 
 ### Code Style

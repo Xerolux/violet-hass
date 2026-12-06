@@ -29,6 +29,9 @@ This project adheres to the [Home Assistant Code of Conduct](https://www.home-as
 - Home Assistant 2026.11.0 or later (the floor declared in `hacs.json`)
 - Git
 - A Violet Pool Controller device (or access to a simulator)
+- Linux, macOS or WSL for the test suite: Home Assistant's official harness
+  (`pytest-homeassistant`) imports `fcntl`, which Windows does not provide. On
+  Windows itself, run the tests in WSL; `ruff` and `mypy` work natively.
 
 ### Recommended Tools
 
@@ -232,7 +235,7 @@ Follow these patterns:
 ```python
 """Tests for Cover platform."""
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 class TestVioletCover:
     """Test VioletCover entity."""

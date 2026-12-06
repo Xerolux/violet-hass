@@ -149,7 +149,7 @@ published to [PyPI](https://pypi.org/project/violet-poolController-api/)) and is
 
 ```bash
 pip install -r requirements-dev.txt   # installs HA + the violet-poolController-api package
-pytest tests/                         # HA integration test suite
+pytest tests/                         # HA integration test suite (needs Linux or WSL)
 ```
 
 **Releases:** the HA integration is released via `v*` tags (HACS). The API package is released
