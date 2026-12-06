@@ -154,7 +154,7 @@ veröffentlicht auf [PyPI](https://pypi.org/project/violet-poolController-api/))
 | `Dashboard/` | Fertige Lovelace-Dashboards & -Karten ([Anleitung][wiki-dashboards]) |
 
 **Releases:** Jeder `v*`-Tag der HA-Integration wird zu einem Release, den der Marketplace als Update anbietet. Das API-Paket wird
-unabhängig im eigenen Repository über `api-v*`-Tags released (automatischer PyPI-Upload + GitHub-Release).
+unabhängig im eigenen Repository über `v*`-Tags released (automatischer PyPI-Upload + GitHub-Release).
 
 Details: [ARCHITECTURE.md](./ARCHITECTURE.md)
 

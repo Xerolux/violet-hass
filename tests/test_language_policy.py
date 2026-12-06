@@ -3,7 +3,7 @@
 The policy lives in CLAUDE.md; this file is what makes it hold. The changelog
 matters most: ``release.yml`` lifts a version's section verbatim onto the
 GitHub release page, so the language of CHANGELOG.md is not an internal
-detail - it is what every HACS user reads on the release.
+detail - it is what every Marketplace user reads on the release.
 
 Entries up to and including 2.5.7 were written in German before the policy
 existed and are kept as published; everything newer must be English.

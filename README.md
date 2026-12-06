@@ -160,7 +160,7 @@ pytest tests/                         # HA integration test suite (needs Linux o
 ```
 
 **Releases:** every `v*` tag of the HA integration becomes a release that the Marketplace offers as an update. The API package is released
-independently in its own repository via `api-v*` tags (automatic PyPI publish + GitHub release).
+independently in its own repository via `v*` tags (automatic PyPI publish + GitHub release).
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed structure and development guide.
 

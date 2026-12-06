@@ -82,7 +82,7 @@ asyncio.run(main())
   plain `v<version>` tag (there is no `api-v*` tag scheme)
 - **Home Assistant installs the package from the `requirements` list in the
   integration's `manifest.json`**, currently
-  `violet-poolController-api>=0.0.39`. The root `requirements.txt` is the
+  `violet-poolController-api>=0.0.41`. The root `requirements.txt` is the
   development mirror of that list, not what Home Assistant reads.
 
 ## Links

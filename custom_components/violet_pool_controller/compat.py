@@ -32,8 +32,10 @@ if TYPE_CHECKING:
 # 2026.12 the sentinel and its alias are final to the type checker, and a
 # checker treats a variable they are assigned to as final too - which it then
 # rejects at the second assignment. ``None`` is the getattr default, so it
-# marks the name the installed core lacks. The cast only pins the static
-# type; at runtime the value is whatever the installed core resolves to.
+# marks the name the installed core lacks; the sentinel is a unique object
+# that is never ``None``, so the marker cannot be mistaken for it. The cast
+# only pins the static type; at runtime the value is whatever the installed
+# core resolves to.
 _resolved: Any = getattr(ha_typing, "Undefined", None)
 if _resolved is None:  # HA Core 2026.11 and older
     _resolved = getattr(ha_typing, "UNDEFINED")
