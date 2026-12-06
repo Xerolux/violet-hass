@@ -17,6 +17,28 @@ anyone there either.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.3 (2026-12-06)
+
+### Improvements
+
+- **An unreachable controller no longer writes to the error log.** Home
+  Assistant 2026.12 introduced `UpdateFailedUnreachable` for polls that fail
+  because the device or service cannot be reached - a controller that was
+  turned off - and logs that subclass at info instead of error level. Polls
+  that fail at the network level (connection refused, DNS failure, timeout)
+  raise it now; failures where the controller did answer (authentication,
+  SSL, server and rate-limit errors) keep the error level they had. On
+  Home Assistant 2026.11, which does not have the class, the shim resolves
+  to plain `UpdateFailed` and nothing changes.
+
+### Cleanup
+
+- **Two dead code paths from the time `DeviceInfo` could be a dict are
+  gone.** Reading the controller device's identifiers and writing the
+  controller's serial number still went through branches for a dict-shaped
+  `DeviceInfo`; on every supported release it is a dataclass, so those
+  branches could never run.
+
 ## Version 2.8.2 (2026-12-06)
 
 Home Assistant 2026.12 compatibility, and documentation that matches the
