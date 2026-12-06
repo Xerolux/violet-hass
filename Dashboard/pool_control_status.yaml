@@ -7,15 +7,16 @@
 # directly underneath each control.
 #
 # NOTE: the "secondary_info: attribute" feature needs the
-# custom:secondaryinfo-entity-row card (installable through HACS).
+# custom:secondaryinfo-entity-row card (available in the Home Assistant
+# Marketplace).
 #
 # Alternative without a custom card: the status sensors are shown
 # automatically on the device page (pump status, heater status, etc.)
 #
 # =============================================================================
 
-# --- Variant 1: with custom:secondaryinfo-entity-row (HACS) ---
-# Install through HACS > Frontend > "secondaryinfo-entity-row"
+# --- Variant 1: with custom:secondaryinfo-entity-row (Marketplace) ---
+# Install it through Settings > Marketplace > search "secondaryinfo-entity-row"
 
 type: entities
 title: "🏊 Pool control"

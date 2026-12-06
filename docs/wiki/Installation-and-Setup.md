@@ -44,22 +44,25 @@
 
 > **Note**: Home Assistant 2026.11 is the floor because the integration now
 > targets its APIs directly: child devices in the device registry and the
-> native climate temperatures. CI runs against 2026.11.0 and 2026.11.3.
-> HACS is built in as the **Marketplace** (**Settings → Marketplace**) from
-> Home Assistant 2026.11; HACS itself can no longer be installed.
+> native climate temperatures. CI runs against 2026.11.0 and 2026.12.0.
 
 ---
 
 ## Method 1: Marketplace (Recommended)
 
-From Home Assistant 2026.11 the Marketplace is part of Home Assistant – there
-is nothing to download or configure first. It uses the same catalog and the
-same `hacs.json` as HACS did.
+From Home Assistant 2026.11 the **Marketplace** is part of Home Assistant
+(**Settings → Marketplace**) – there is nothing to download or configure
+first. Coming from HACS? Home Assistant migrates your HACS installations
+automatically when it starts after the update.
 
 ### Step 1: Find the Integration
 
 1. Go to **Settings → Marketplace**
 2. Search for **"Violet Pool Controller"** and open the repository page
+
+Or open the repository page directly from here:
+
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
 > **Not listed yet?** The catalog refreshes periodically. As a fallback, add
 > the repository once via a link: select **"Add from link"** in the

@@ -15,7 +15,7 @@ It depends on a separate API client package.
      (`violet-poolController-api>=0.0.41`); `requirements.txt` is the
      development mirror of that list, not what HA reads
 
-2. **`custom_components/violet_pool_controller/`** - Home Assistant custom integration (HACS)
+2. **`custom_components/violet_pool_controller/`** - Home Assistant custom integration (published through the Home Assistant Marketplace)
    - Exposes pool sensors, switches, climate, covers, etc. to HA
    - Depends on `violet-poolController-api` for hardware communication
 
@@ -90,13 +90,13 @@ pytest --cov=custom_components/violet_pool_controller --cov-report=html
 pytest tests/test_api.py::test_function_name -v
 ```
 
-**Test Configuration** (`pytest.ini`):
 > **Note:** `pytest` needs Linux or WSL. The official harness
 > (`pytest-homeassistant`) imports `fcntl`, which Windows does not provide, so
 > a native Windows run fails at collection with
 > `ModuleNotFoundError: No module named 'fcntl'`. `ruff` and `mypy` work on
 > Windows because they do not import Home Assistant at runtime.
 
+**Test Configuration** (`pytest.ini`):
 - `asyncio_mode = auto` - Automatic async/await handling
 - `asyncio_default_fixture_loop_scope = function` - Isolated event loops per test
 
@@ -712,7 +712,7 @@ violet-hass/
 │   ├── run-tests.sh                  # Test runner
 │   ├── start-ha-test.sh              # HA test instance launcher
 │   ├── check-ha-logs.sh              # Log checker
-│   ├── build_release.py              # Builds the HACS zip
+│   ├── build_release.py              # Builds the release zip for the Marketplace
 │   ├── quick-import-test.py          # Imports every module, reports failures
 │   └── live/                         # Live hardware checks (NOT tests)
 ├── blueprints/                       # Home Assistant blueprints
@@ -725,7 +725,7 @@ violet-hass/
 ├── CLAUDE.md                         # This file
 ├── README.md                         # Project README
 ├── CONTRIBUTING.md                   # Contribution guidelines
-├── hacs.json                         # HACS integration config
+├── hacs.json                         # Marketplace metadata (still named hacs.json)
 ├── requirements.txt                  # Runtime dependencies
 ├── requirements-dev.txt              # Development dependencies
 └── pytest.ini                        # Pytest configuration
@@ -767,7 +767,8 @@ German. The changelog entries up to and including **2.5.7** were written in
 German before this policy existed and are left as historical record; every
 entry from 2.5.8 onwards is English.
 
-**Why it is written down:** the project is published on HACS and read by
+**Why it is written down:** the project is published in the Home Assistant
+Marketplace and read by
 people who do not speak German. A German changelog turns straight into a
 German release page — `release.yml` lifts the version's changelog section
 verbatim — so the language choice in `CHANGELOG.md` is not an internal detail,

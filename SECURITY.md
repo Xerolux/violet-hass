@@ -661,7 +661,7 @@ pytest tests/test_security_principles.py tests/test_safety_guard.py tests/test_a
 - ✅ Ruff linter (catches code smells)
 - ✅ MyPy type checking (prevents type confusion)
 - ✅ Pytest full suite (functional correctness)
-- ✅ HACS validation (Home Assistant compatibility)
+- ✅ HACS validation (Marketplace catalog check, Home Assistant compatibility)
 
 ---
 

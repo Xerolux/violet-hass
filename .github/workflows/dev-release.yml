@@ -113,7 +113,7 @@ jobs:
               echo
             fi
             echo
-            echo "Install through HACS with beta releases enabled, or download \`violet_pool_controller.zip\`."
+            echo "Install through the Marketplace with the repository's Pre-release switch enabled, or download \`violet_pool_controller.zip\`."
           } > dev-release-notes.md
 
       - name: Publish dev release

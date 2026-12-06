@@ -17,7 +17,7 @@ English page, and each page links to its German twin at the top.
 | Page | What it covers |
 |---|---|
 | [Home](Home) | Overview, feature summary, supported hardware |
-| [Installation and Setup](Installation-and-Setup) | Step-by-step installation through the Marketplace (HA 2026.11+), HACS, or manually |
+| [Installation and Setup](Installation-and-Setup) | Step-by-step installation through the Marketplace (HA 2026.11+) or manually |
 | [Configuration](Configuration) | Config flow, options, feature selection |
 | [Multi-Controller](Multi-Controller) | Running more than one controller |
 

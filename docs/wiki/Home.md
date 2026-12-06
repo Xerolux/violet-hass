@@ -99,7 +99,7 @@ The **Violet Pool Controller Home Assistant Integration** connects [Home Assista
 
 ### I'm new here
 
-1. **[Installation & Setup](Installation-and-Setup)** – Install via the Marketplace (HA 2026.11+), HACS, or manually
+1. **[Installation & Setup](Installation-and-Setup)** – Install via the Marketplace (HA 2026.11+) or manually
 2. **[Configuration](Configuration)** – Set up the integration
 3. **[Entities](Entities)** – All sensors, switches, climate
 4. **[Understanding Sensors](Sensors)** – What data do I get?
@@ -225,7 +225,6 @@ This integration is fully compatible with Home Assistant 2026.x:
 | GitHub Repository | https://github.com/Xerolux/violet-hass |
 | Issues & Bugs | https://github.com/Xerolux/violet-hass/issues |
 | Marketplace | https://www.home-assistant.io/integrations/marketplace/ |
-| HACS (HA < 2026.11) | https://hacs.xyz/ |
 | Home Assistant | https://www.home-assistant.io/ |
 | PoolDigital | https://www.pooldigital.de/ |
 | Community Forum | https://community.home-assistant.io/ |

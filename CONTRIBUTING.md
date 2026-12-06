@@ -74,9 +74,9 @@ Or let the script do it, which is what the devcontainer runs on create:
 
 ### 3. Install in Home Assistant
 
-#### Method A: HACS (Recommended for Testing)
+#### Method A: Copy into `custom_components` (Recommended for Testing)
 
-1. Copy your local repository to HACS custom_components:
+1. Copy your local repository to Home Assistant's `custom_components`:
 ```bash
 cp -r custom_components/violet_pool_controller ~/.homeassistant/custom_components/
 ```
