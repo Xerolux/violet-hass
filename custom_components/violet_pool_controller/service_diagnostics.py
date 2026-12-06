@@ -468,13 +468,6 @@ class VioletDiagnosticServiceHandlers:
         try:
             log_entries.append(f"  Home Assistant: {HA_VERSION}")
 
-            hacs = self.hass.data.get("hacs")
-            if hacs:
-                hacs_version = getattr(hacs, "version", None) or getattr(
-                    hacs, "integration_version", "Unknown"
-                )
-                log_entries.append(f"  HACS: {hacs_version}")
-
             if "hassio" in self.hass.config.components:
                 log_entries.append("  Installation Type: Home Assistant OS / Supervised")
             else:
