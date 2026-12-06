@@ -21,15 +21,18 @@ anyone there either.
 
 ### Improvements
 
-- **An unreachable controller no longer writes to the error log.** Home
-  Assistant 2026.12 introduced `UpdateFailedUnreachable` for polls that fail
-  because the device or service cannot be reached - a controller that was
-  turned off - and logs that subclass at info instead of error level. Polls
-  that fail at the network level (connection refused, DNS failure, timeout)
-  raise it now; failures where the controller did answer (authentication,
-  SSL, server and rate-limit errors) keep the error level they had. On
-  Home Assistant 2026.11, which does not have the class, the shim resolves
-  to plain `UpdateFailed` and nothing changes.
+- **Polls against an unreachable controller log at info instead of error.**
+  Home Assistant 2026.12 introduced `UpdateFailedUnreachable` for polls that
+  fail because the device or service cannot be reached, and the coordinator
+  logs that subclass at info instead of error level. Polls that fail at the
+  network level - a refused connection, a DNS failure, a timeout, including
+  the exceptions the API client wraps around them - raise it now. Failures
+  where the controller did answer (authentication, SSL, server and
+  rate-limit errors) keep the error level they had, and so do the repair
+  issue and the one error line that mark a controller unavailable after the
+  configured number of consecutive failures. On Home Assistant 2026.11,
+  which does not have the class, the shim resolves to plain `UpdateFailed`
+  and nothing changes.
 
 ### Cleanup
 

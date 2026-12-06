@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import aiohttp
 import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from violet_poolcontroller_api.api import VioletPoolAPIError
+from violet_poolcontroller_api.api import VioletPoolAPIError, VioletTimeoutError
 
 import custom_components.violet_pool_controller.compat as compat
 from custom_components.violet_pool_controller.device import VioletPoolControllerDevice
@@ -477,6 +477,83 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
         )
 
         assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_wrapped_connection_refusal_is_unreachable(self, device):
+        """What the API client raises when the connection is refused.
+
+        The API package wraps every transport error in a
+        ``VioletPoolAPIError`` ("Error communicating with Violet
+        controller: ...") with the original exception erased, so the
+        classification must recognise the wrapper's wording - this is the
+        path a poll against a controller that was turned off takes.
+        """
+        error = device._record_failure(
+            "cannot connect",
+            VioletPoolAPIError(
+                "Error communicating with Violet controller: Cannot connect to "
+                "host 192.168.1.100:80 ssl:default [Connect call failed]"
+            ),
+        )
+
+        assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_wrapped_dns_failure_is_unreachable(self, device):
+        """A hostname that no longer resolves never reached the controller."""
+        error = device._record_failure(
+            "cannot connect",
+            VioletPoolAPIError(
+                "Error communicating with Violet controller: Cannot connect to "
+                "host violet.local:80 ssl:default [Name or service not known]"
+            ),
+        )
+
+        assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_wrapped_total_budget_timeout_is_unreachable(self, device):
+        """A VioletTimeoutError whose inner TimeoutError has an empty text.
+
+        The total-budget path of the API client wraps a bare
+        ``TimeoutError`` whose string is empty, so no "timeout" substring
+        survives in the message; the exception type must carry the meaning.
+        """
+        error = device._record_failure(
+            "timed out", VioletTimeoutError("Request to /getReadings timed out: ")
+        )
+
+        assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_raw_connection_refusal_with_real_wording_is_unreachable(
+        self, device
+    ):
+        """The "ssl:default" in a real connection message is not a TLS failure.
+
+        aiohttp renders the connection target as
+        "Cannot connect to host <host> ssl:default [...]", so a substring
+        check for "ssl" mistakes an ordinary connection refusal for a
+        certificate problem.
+        """
+        error = device._record_failure(
+            "cannot connect",
+            aiohttp.ClientError(
+                "Cannot connect to host 192.168.1.100:80 ssl:default "
+                "[Connect call failed]"
+            ),
+        )
+
+        assert type(error) is compat.UpdateFailedUnreachable
+
+    def test_wrapped_certificate_failure_keeps_the_plain_class(self, device):
+        """A TLS certificate problem means the controller was reached."""
+        error = device._record_failure(
+            "ssl",
+            VioletPoolAPIError(
+                "Error communicating with Violet controller: Cannot connect to "
+                "host 192.168.1.100:443 ssl:default [SSL: CERTIFICATE_VERIFY_FAILED] "
+                "certificate verify failed: unable to get local issuer certificate"
+            ),
+        )
+
+        assert type(error) is UpdateFailed
 
     def test_unexpected_error_keeps_the_plain_class(self, device):
         """Anything the controller did answer with stays an ordinary failure."""
