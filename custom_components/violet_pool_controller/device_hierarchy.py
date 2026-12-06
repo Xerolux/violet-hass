@@ -260,9 +260,7 @@ def _main_identifiers(coordinator) -> set[tuple[str, str]]:
     """Return the controller device's identifiers, or an empty set."""
     try:
         info = coordinator.device.device_info
-        identifiers = (
-            info.identifiers if hasattr(info, "as_dict") else info.get("identifiers")
-        )
+        identifiers = info.identifiers
     except (AttributeError, TypeError):
         return set()
     if not identifiers or not isinstance(identifiers, (set, frozenset)):

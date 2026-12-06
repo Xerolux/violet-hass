@@ -17,7 +17,11 @@ from enum import Enum
 from typing import Any
 
 import aiohttp
-from violet_poolcontroller_api.api import VioletAuthError, VioletPoolAPIError
+from violet_poolcontroller_api.api import (
+    VioletAuthError,
+    VioletPoolAPIError,
+    VioletTimeoutError,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -367,8 +371,16 @@ class EnhancedErrorHandler:
         if isinstance(error, (aiohttp.ClientError, asyncio.TimeoutError)):
             error_str = str(error).lower()
 
-            # SSL certificate errors
-            if "ssl" in error_str or "certificate" in error_str:
+            # SSL certificate errors. "ssl" alone is not a marker: aiohttp
+            # renders the connection target as "... ssl:default [...]", so
+            # an ordinary connection refusal would land here.
+            if isinstance(
+                error,
+                (
+                    aiohttp.ClientConnectorSSLError,
+                    aiohttp.ClientConnectorCertificateError,
+                ),
+            ) or "certificate" in error_str:
                 return IntegrationError(
                     error_type=ErrorType.SSL_ERROR,
                     severity=ErrorSeverity.HIGH,
@@ -407,21 +419,66 @@ class EnhancedErrorHandler:
                 retry_after=None,
             )
 
+        # A timeout the API client wrapped itself. Its total-budget path wraps
+        # a bare TimeoutError whose string is empty, so no "timeout"
+        # substring survives in the message; the type carries the meaning.
+        if isinstance(error, VioletTimeoutError):
+            return IntegrationError(
+                error_type=ErrorType.TIMEOUT_ERROR,
+                severity=ErrorSeverity.MEDIUM,
+                message=f"API timeout: {error}",
+                recoverable=True,
+                retry_after=10.0,  # Suggest 10s retry
+            )
+
         if isinstance(error, VioletPoolAPIError):
-            if "timeout" in str(error).lower():
+            error_str = str(error).lower()
+            # The transport wrapper - "Error communicating with Violet
+            # controller: {aiohttp error}" - means no HTTP answer arrived at
+            # all when the inner error is a connection failure. The original
+            # exception is erased, so the wording decides.
+            if "cannot connect" in error_str:
+                # ... unless the controller was reached and TLS failed: a
+                # certificate problem says "certificate", while the
+                # "ssl:default" of a plain connection message is just the
+                # rendered connection target.
+                if "certificate" in error_str:
+                    return IntegrationError(
+                        error_type=ErrorType.SSL_ERROR,
+                        severity=ErrorSeverity.HIGH,
+                        message=f"SSL certificate error: {error}",
+                        recoverable=False,
+                        retry_after=None,
+                    )
+                return IntegrationError(
+                    error_type=ErrorType.NETWORK_ERROR,
+                    severity=ErrorSeverity.MEDIUM,
+                    message=f"Network error: {error}",
+                    recoverable=True,
+                    retry_after=5.0,  # Suggest 5s retry
+                )
+            if "timeout" in error_str or "timed out" in error_str:
                 return IntegrationError(
                     error_type=ErrorType.TIMEOUT_ERROR,
                     severity=ErrorSeverity.MEDIUM,
                     message=f"API timeout: {error}",
                     recoverable=True,
-                    retry_after=10.0,
+                    retry_after=10.0,  # Suggest 10s retry
+                )
+            if "certificate" in error_str:
+                return IntegrationError(
+                    error_type=ErrorType.SSL_ERROR,
+                    severity=ErrorSeverity.HIGH,
+                    message=f"SSL certificate error: {error}",
+                    recoverable=False,
+                    retry_after=None,
                 )
             return IntegrationError(
                 error_type=ErrorType.SERVER_ERROR,
                 severity=ErrorSeverity.MEDIUM,
                 message=f"API error: {error}",
                 recoverable=True,
-                retry_after=5.0,
+                retry_after=5.0,  # Suggest 5s retry
             )
 
         # Our own API errors
