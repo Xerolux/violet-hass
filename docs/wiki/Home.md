@@ -52,10 +52,10 @@ The **Violet Pool Controller Home Assistant Integration** connects [Home Assista
 |---------|---------|
 | **Protocol** | HTTP/HTTPS, local polling |
 | **HA Minimum Version** | 2026.11.0 |
-| **Tested up to** | 2026.5.x / 2026.6.x |
+| **Tested up to** | 2026.12.0 |
 | **Python** | Managed by Home Assistant 2026.11.0+ |
-| **Integration Version** | 2.8.1 |
-| **API Package** | violet-poolController-api ≥ 0.0.39 (PyPI) |
+| **Integration Version** | 2.8.2 |
+| **API Package** | violet-poolController-api ≥ 0.0.41 (PyPI) |
 | **License** | AGPL-3.0-or-later |
 | **Quality Scale** | Platinum |
 | **Languages** | DE, EN, ES, FR, IT, NL, PL, PT, RU, ZH |
@@ -99,7 +99,7 @@ The **Violet Pool Controller Home Assistant Integration** connects [Home Assista
 
 ### I'm new here
 
-1. **[Installation & Setup](Installation-and-Setup)** – Install via the Marketplace (HA 2026.11+), HACS, or manually
+1. **[Installation & Setup](Installation-and-Setup)** – Install via the Marketplace (HA 2026.11+) or manually
 2. **[Configuration](Configuration)** – Set up the integration
 3. **[Entities](Entities)** – All sensors, switches, climate
 4. **[Understanding Sensors](Sensors)** – What data do I get?
@@ -225,7 +225,6 @@ This integration is fully compatible with Home Assistant 2026.x:
 | GitHub Repository | https://github.com/Xerolux/violet-hass |
 | Issues & Bugs | https://github.com/Xerolux/violet-hass/issues |
 | Marketplace | https://www.home-assistant.io/integrations/marketplace/ |
-| HACS (HA < 2026.11) | https://hacs.xyz/ |
 | Home Assistant | https://www.home-assistant.io/ |
 | PoolDigital | https://www.pooldigital.de/ |
 | Community Forum | https://community.home-assistant.io/ |
@@ -234,5 +233,5 @@ This integration is fully compatible with Home Assistant 2026.x:
 
 ---
 
-*This wiki documents version **2.8.1** of the Violet Pool Controller integration.*
-*Last updated: 2026-07-14*
+*This wiki documents version **2.8.2** of the Violet Pool Controller integration.*
+*Last updated: 2026-12-06*

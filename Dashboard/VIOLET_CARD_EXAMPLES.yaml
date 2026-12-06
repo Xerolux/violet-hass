@@ -5,8 +5,9 @@
 # - These examples require the "Violet Pool Card" - a standalone
 #   Lovelace card that is NOT part of this integration:
 #   https://github.com/Xerolux/violet-pool-card
-#   Install through HACS -> Frontend -> Custom repositories
-#   (category "Dashboard"), see the wiki page "Dashboards & Pool Cards".
+#   Install it from the Home Assistant Marketplace
+#   (Settings -> Marketplace -> "Add from link"), see the wiki page
+#   "Dashboards & Pool Cards".
 # - Without that card, use the other dashboards in this folder,
 #   which only need built-in cards.
 # - Replace "violet_pool_controller" with your own device name

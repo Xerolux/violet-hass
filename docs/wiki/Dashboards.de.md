@@ -17,7 +17,7 @@ dein Dashboard.
 2. [Welche Karte soll ich nehmen?](#-welche-karte-soll-ich-nehmen)
 3. [Karte einbinden](#-karte-einbinden)
 4. [Komplettes Dashboard importieren](#-komplettes-dashboard-importieren)
-5. [Benötigte Custom Cards (HACS)](#-benötigte-custom-cards-hacs)
+5. [Benötigte Custom Cards (Marketplace)](#-benötigte-custom-cards-marketplace)
 6. [Entity-IDs anpassen](#-entity-ids-anpassen)
 7. [Fehlerbehebung](#-fehlerbehebung)
 
@@ -37,20 +37,23 @@ Entity-Erkennung.
 
 > **Wichtig:** Die Karte ist ein **eigenständiges Projekt** mit eigenem
 > Repository und eigenem Release-Zyklus. Sie wird **nicht** zusammen mit der
-> Integration installiert — du musst sie in HACS selbst hinzufügen.
+> Integration installiert — du musst sie im Marketplace selbst hinzufügen.
 
 ### Installation
 
 1. Die Violet-Pool-Controller-Integration (dieses Repository) installieren und einrichten.
-2. **Marketplace (ab HA 2026.11):** **Einstellungen → Marketplace → "Add from link"** →
-   `https://github.com/Xerolux/violet-pool-card` → **Hinzufügen** (Typ: Dashboard)
+2. **Einstellungen → Marketplace → "Add from link"** (oben rechts) →
+   `https://github.com/Xerolux/violet-pool-card` unter **GitHub-Link** eintragen →
+   **"Hinzufügen"** (bei Aufforderung GitHub-Konto verbinden).
+3. Danach wird es wie ein normales Katalog-Repository behandelt: nach
+   **Violet Pool Card** suchen, die Repository-Seite öffnen und **"Installieren"** wählen.
+4. Browser neu laden (Strg/Cmd + Umschalt + R). Eine Reparatur meldet sich, wenn
+   vorher ein Neustart von Home Assistant nötig ist.
+5. Im Dashboard eine Karte hinzufügen und **Violet Pool Card** auswählen.
 
-   **HACS (HA 2026.8–2026.10):** **HACS → Frontend → ⋮ (Drei-Punkte-Menü) → Eigene Repositories**
-3. Repository: `https://github.com/Xerolux/violet-pool-card`
-   Kategorie: **Dashboard** → **Hinzufügen**
-4. Nach **Violet Pool Card** suchen und herunterladen.
-5. **Home Assistant neu starten** und den Browser hart neu laden (Strg/Cmd + Umschalt + R).
-6. Im Dashboard eine Karte hinzufügen und **Violet Pool Card** auswählen.
+Oder öffne die Repository-Seite der Karte direkt von hier:
+
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-pool-card" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
 Konfigurationsbeispiele stehen in
 [`Dashboard/VIOLET_CARD_EXAMPLES.yaml`](https://github.com/Xerolux/violet-hass/blob/main/Dashboard/VIOLET_CARD_EXAMPLES.yaml)
@@ -102,22 +105,24 @@ Für `pool-dashboard.yaml` mit mehreren Ansichten:
 
 ---
 
-## 📦 Benötigte Custom Cards (Marketplace / HACS)
+## 📦 Benötigte Custom Cards (Marketplace)
 
-Die aufwändigeren Karten nutzen Community-Karten. Ab Home Assistant 2026.11
-werden sie über den **Marketplace** installiert (**Einstellungen →
-Marketplace**, nach der Karte suchen). Unter 2026.8–2026.10 läuft die
-Installation über
-**HACS → Frontend → ➕ Repositories durchsuchen & herunterladen**, danach den
-Browser neu laden (Strg/Cmd + Umschalt + R):
+Die aufwändigeren Karten nutzen Community-Karten aus dem **Marketplace**.
+Klicke auf einen Suchbegriff, um deinen eigenen Marketplace mit dieser Suche zu
+öffnen, öffne das Repository und wähle **"Installieren"**, danach den Browser
+neu laden (Strg/Cmd + Umschalt + R):
 
-| Karte | Suchbegriff in HACS | Wird verwendet von |
-|-------|---------------------|--------------------|
-| Mushroom | `Mushroom` | `pool_control_ultimate.yaml` |
-| Slider Entity Row | `Slider Entity Row` | `pool_control_ultimate.yaml` |
-| Card Mod | `card-mod` | `pool_control_ultimate.yaml` |
-| Secondary Info Entity Row | `secondaryinfo-entity-row` | `pool_control_status.yaml` (optional) |
+| Karte | Suchbegriff im Marketplace | Wird verwendet von |
+|-------|----------------------------|--------------------|
+| Mushroom | [`Mushroom`](https://my.home-assistant.io/redirect/marketplace_browse/?search=mushroom) | `pool_control_ultimate.yaml` |
+| Slider Entity Row | [`Slider Entity Row`](https://my.home-assistant.io/redirect/marketplace_browse/?search=Slider%20Entity%20Row) | `pool_control_ultimate.yaml` |
+| Card Mod | [`card-mod`](https://my.home-assistant.io/redirect/marketplace_browse/?search=card-mod) | `pool_control_ultimate.yaml` |
+| Secondary Info Entity Row | [`secondaryinfo-entity-row`](https://my.home-assistant.io/redirect/marketplace_browse/?search=secondaryinfo-entity-row) | `pool_control_status.yaml` (optional) |
 | Violet Pool Card | eigenes Repository, siehe [oben](#-die-violet-pool-card) | `VIOLET_CARD_EXAMPLES.yaml` |
+
+> **Nicht gelistet?** Füge das GitHub-Repository der Karte einmalig per
+> **"Add from link"** (oben rechts) hinzu. Danach wird es wie ein normales
+> Katalog-Repository behandelt.
 
 Eine fehlende Custom Card erscheint als roter Kasten
 `Custom element doesn't exist: mushroom-template-card`.
@@ -170,7 +175,7 @@ würde. Du hast drei Möglichkeiten:
 | Symptom | Ursache | Lösung |
 |---------|---------|--------|
 | `Entität nicht verfügbar` | Entity-ID passt nicht zu deiner Installation | [Entity-IDs anpassen](#-entity-ids-anpassen) |
-| `Custom element doesn't exist: ...` | Custom Card nicht installiert | [Über HACS installieren](#-benötigte-custom-cards-hacs), danach Browser hart neu laden |
+| `Custom element doesn't exist: ...` | Custom Card nicht installiert | [Im Marketplace installieren](#-benötigte-custom-cards-marketplace), danach Browser hart neu laden |
 | Karte bleibt leer | Das Feature ist in den Integrationsoptionen deaktiviert | Einstellungen → Geräte & Dienste → Violet Pool Controller → **Konfigurieren → Features aktivieren/deaktivieren** |
 | Eine erwartete Entität fehlt | Feature deaktiviert, Sensor abgewählt oder der Controller liefert den Wert nicht | Siehe [Konfiguration](Configuration.de) und [Entitäten](Entities.de) |
 

@@ -8,7 +8,8 @@
 # BEST FOR: full control, every setting at a glance
 #
 # NOTE: 
-# - Requires custom cards from HACS (Mushroom, Slider Entity Row, Card Mod)
+# - Requires custom cards from the Home Assistant Marketplace
+#   (Mushroom, Slider Entity Row, Card Mod)
 # - Replace "violet_pool_controller" with your own device name
 #
 # VERSION: 1.0.5 (2026-04-22)
@@ -312,14 +313,15 @@ cards:
         icon: mdi:timer-outline
 
 # =============================================================================
-# NOTE: this dashboard needs the following custom cards (via HACS):
+# NOTE: this dashboard needs the following custom cards
+# (from the Home Assistant Marketplace):
 #   - mushroom (https://github.com/piitaya/lovelace-mushroom)
 #   - slider-entity-row (https://github.com/thomasloven/lovelace-slider-entity-row)
 #   - card-mod (https://github.com/thomasloven/lovelace-card-mod)
 #
 # Installation:
-# 1. HACS -> Frontend -> search for "Mushroom", "Slider Entity Row", "Card Mod"
-# 2. Install them and restart Home Assistant
+# 1. Settings -> Marketplace -> search for "Mushroom", "Slider Entity Row", "Card Mod"
+# 2. Install them and reload the browser
 # 3. Dashboard -> Edit -> Add card -> Manual
 # 4. Paste this YAML
 # =============================================================================

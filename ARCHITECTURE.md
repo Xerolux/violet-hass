@@ -320,7 +320,7 @@ See [SECURITY.md](./SECURITY.md) for full architecture.
 
 ### Continuous Integration
 - Python 3.12-3.14 matrix: ruff on all three, mypy + pytest + coverage on 3.14
-- Home Assistant: the harness pin (currently 2026.11.3), floor 2026.11.0
+- Home Assistant: the harness pin (currently 2026.12.0), floor 2026.11.0
 - Security scanning (CodeQL, TruffleHog, Trivy)
 
 ---

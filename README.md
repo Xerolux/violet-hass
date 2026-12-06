@@ -8,7 +8,7 @@
 [![Downloads][downloads-shield]][releases]
 [![GitHub Activity][commits-shield]][commits]
 [![License][license-shield]](LICENSE)
-[![HACS][hacs-badge]][hacs]
+[![Marketplace][marketplace-badge]][marketplace]
 
 [![Discord][discord-shield]][discord]
 [![Community Forum][forum-shield]][forum]
@@ -44,28 +44,35 @@
 
 ## ⚡ Quick Start
 
-**1. Add Integration – Marketplace (built into HA 2026.11+)**
+<!-- Finding and installing the repository is for readers on GitHub. The
+     Marketplace shows this README below its own Install button and hides the
+     block between the two HTML comment markers below it (HA 2026.12+). -->
 
-<a href="https://my.home-assistant.io/redirect/hacs_repository/?repository=https%3A%2F%2Fgithub.com%2FXerolux%2Fviolet-hass&owner=Xerolux&category=Integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store." /></a>
+<!-- ha-marketplace:exclude-start -->
+**Add Integration – Marketplace (built into HA 2026.11+)**
+
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
 > The integration requires Home Assistant 2026.11 or newer, which ships the
-> built-in **Marketplace**. On older releases it opens HACS, but those versions
-> are below the supported minimum.
+> built-in **Marketplace**. On older releases the button opens HACS, but those
+> versions are below the supported minimum.
 
 **Marketplace (built in, nothing to install):**
 ```
-Settings → Marketplace → search "Violet Pool Controller" → Install → Restart HA
+Settings → Marketplace → search "Violet Pool Controller" → Install
 ```
 Fallback if it does not show up yet: **"Add from link"** (top right) →
 `https://github.com/Xerolux/violet-hass` → **Add**
+If a repair asks you to restart Home Assistant afterwards, use its restart button.
+<!-- ha-marketplace:exclude-end -->
 
-**2. Set Up Integration**
+**Set Up Integration**
 ```
 Settings → Devices & Services → Add Integration → "Violet Pool Controller"
 Enter host IP (and adjust port if different from 80) → Select features → Done!
 ```
 
-**3. Ready!** 🎉 Your pool is now smart.
+**Ready!** 🎉 Your pool is now smart.
 
 > Detailed guide → **[Installation & Setup][wiki-install]**
 
@@ -89,7 +96,7 @@ The full documentation is available in the **[Wiki][wiki]**:
 
 ## 🔑 Requirements
 
-- Home Assistant **2026.11.0+** (tested against 2026.11.0 and 2026.11.3)
+- Home Assistant **2026.11.0+** (tested against 2026.11.0 and 2026.12.0)
 - Installation via the built-in **Marketplace** (Home Assistant 2026.11+)
 - Violet Pool Controller accessible on your local network
 - Python runtime managed by Home Assistant 2026.11.0+
@@ -140,7 +147,7 @@ published to [PyPI](https://pypi.org/project/violet-poolController-api/)) and is
 
 | Directory | Description |
 |-----------|-------------|
-| `custom_components/violet_pool_controller/` | Home Assistant integration ([HACS](https://hacs.xyz/)) |
+| `custom_components/violet_pool_controller/` | Home Assistant integration ([Marketplace][marketplace]) |
 | `tests/` | HA integration tests |
 | `docs/` | Documentation & wiki sources |
 | `Dashboard/` | Ready-made Lovelace dashboards & cards ([guide][wiki-dashboards]) |
@@ -149,11 +156,11 @@ published to [PyPI](https://pypi.org/project/violet-poolController-api/)) and is
 
 ```bash
 pip install -r requirements-dev.txt   # installs HA + the violet-poolController-api package
-pytest tests/                         # HA integration test suite
+pytest tests/                         # HA integration test suite (needs Linux or WSL)
 ```
 
-**Releases:** the HA integration is released via `v*` tags (HACS). The API package is released
-independently in its own repository via `api-v*` tags (automatic PyPI publish + GitHub release).
+**Releases:** every `v*` tag of the HA integration becomes a release that the Marketplace offers as an update. The API package is released
+independently in its own repository via `v*` tags (automatic PyPI publish + GitHub release).
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed structure and development guide.
 
@@ -233,8 +240,8 @@ The **VIOLET Pool Controller** by [PoolDigital GmbH & Co. KG](https://www.pooldi
 [commits-shield]: https://img.shields.io/github/commit-activity/y/xerolux/violet-hass.svg?style=for-the-badge
 [commits]: https://github.com/xerolux/violet-hass/commits/main
 [license-shield]: https://img.shields.io/github/license/xerolux/violet-hass.svg?style=for-the-badge
-[hacs]: https://hacs.xyz
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge
+[marketplace]: https://www.home-assistant.io/integrations/marketplace/
+[marketplace-badge]: https://img.shields.io/badge/Marketplace-Violet%20Pool%20Controller-18BCF2?style=for-the-badge
 [discord]: https://discord.gg/Qa5fW2R
 [discord-shield]: https://img.shields.io/discord/330944238910963714.svg?style=for-the-badge
 [forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg?style=for-the-badge

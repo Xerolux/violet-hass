@@ -18,7 +18,7 @@ Gegenstück.
 | Seite | Inhalt |
 |---|---|
 | [Startseite](Home.de) | Überblick, Funktionsumfang, unterstützte Hardware |
-| [Installation & Einrichtung](Installation-and-Setup.de) | Schritt für Schritt über HACS oder manuell |
+| [Installation & Einrichtung](Installation-and-Setup.de) | Schritt für Schritt über den Marketplace (ab HA 2026.11) oder manuell |
 | [Konfiguration](Configuration.de) | Config-Flow, Optionen, Funktionsauswahl |
 | [Mehrere Controller](Multi-Controller.de) | Betrieb mit mehr als einem Controller |
 

@@ -133,12 +133,12 @@ async def test_reproduce_config_version_error(hass):
 
 
 @pytest.mark.asyncio
-async def test_hacs_version_display(hass):
+async def test_no_hacs_version_display(hass):
     # Setup hass with a restricted Config object
     real_config = RealConfig()
     hass.config = real_config
 
-    # Mock HACS
+    # Something left behind under the key the retired HACS integration used
     mock_hacs = MagicMock()
     mock_hacs.version = "1.2.3"
     hass.data["hacs"] = mock_hacs
@@ -176,9 +176,11 @@ async def test_hacs_version_display(hass):
     # Execute
     result = await handlers.handle_export_diagnostic_logs(call)
 
-    # Check for HACS version
+    # The system info must not report HACS: the Marketplace that replaced it
+    # keeps nothing under hass.data["hacs"], so such a line could only be
+    # a leftover of a component that no longer exists.
     logs = result["logs"]
-    assert "HACS: 1.2.3" in logs
+    assert "HACS" not in logs
 
 
 @pytest.mark.asyncio

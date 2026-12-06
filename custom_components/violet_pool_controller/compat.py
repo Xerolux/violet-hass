@@ -10,29 +10,35 @@ spell the same object, and the deprecated aliases are only accessed on
 cores old enough not to warn about them.
 
 Annotations keep using ``UndefinedType``, imported under ``TYPE_CHECKING``
-wherever it is needed: that import is invisible at runtime and is resolved
-by static checkers against the minimum supported release.
+wherever it is needed: that import is invisible at runtime and resolves to
+whatever the checked release calls the type of the sentinel.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.helpers import typing as ha_typing
 
 if TYPE_CHECKING:
-    # Static type of the sentinel on the minimum supported release. The cast
-    # below quotes it, so this import is never executed at runtime.
+    # Static type of the sentinel: the enum on HA Core 2026.11, an alias of
+    # the sentinel on 2026.12. The cast below quotes it, so this import is
+    # never executed at runtime.
     from homeassistant.helpers.typing import UndefinedType
 
 # The sentinel used in ``is`` comparisons, e.g. against
 # ``EntityDescription.name`` or the result of ``Entity._name_internal``.
-# Absence must be detected with ``is None``: the 2026.12 sentinel is falsy,
-# so a truthiness check would always take the fallback. The cast only pins
-# the static type of the minimum supported release; at runtime the value is
-# whatever the installed core resolves to.
-Undefined = cast("UndefinedType", getattr(ha_typing, "Undefined", None))
-if Undefined is None:  # HA Core 2026.11 and older
-    Undefined = ha_typing.UNDEFINED
+# Both names are read with ``getattr`` into an untyped interim. On HA Core
+# 2026.12 the sentinel and its alias are final to the type checker, and a
+# checker treats a variable they are assigned to as final too - which it then
+# rejects at the second assignment. ``None`` is the getattr default, so it
+# marks the name the installed core lacks; the sentinel is a unique object
+# that is never ``None``, so the marker cannot be mistaken for it. The cast
+# only pins the static type; at runtime the value is whatever the installed
+# core resolves to.
+_resolved: Any = getattr(ha_typing, "Undefined", None)
+if _resolved is None:  # HA Core 2026.11 and older
+    _resolved = getattr(ha_typing, "UNDEFINED")
+Undefined = cast("UndefinedType", _resolved)
 
 __all__ = ["Undefined"]

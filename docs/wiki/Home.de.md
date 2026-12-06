@@ -52,10 +52,10 @@ Das **Violet Pool Controller Home Assistant Integration** verbindet [Home Assist
 |---------|---------|
 | **Protokoll** | HTTP/HTTPS, lokales Polling |
 | **HA-Mindestversion** | 2026.11.0 |
-| **Getestet bis** | 2026.5.x / 2026.6.x |
+| **Getestet bis** | 2026.12.0 |
 | **Python** | Wird von Home Assistant 2026.11.0+ bereitgestellt |
-| **Integration-Version** | 2.8.1 |
-| **API-Paket** | violet-poolController-api ≥ 0.0.39 (PyPI) |
+| **Integration-Version** | 2.8.2 |
+| **API-Paket** | violet-poolController-api ≥ 0.0.41 (PyPI) |
 | **Lizenz** | AGPL-3.0-or-later |
 | **Quality Scale** | Platinum |
 | **Sprachen** | DE, EN, ES, FR, IT, NL, PL, PT, RU, ZH |
@@ -99,7 +99,7 @@ Das **Violet Pool Controller Home Assistant Integration** verbindet [Home Assist
 
 ### Ich bin neu hier
 
-1. **[Installation & Setup](Installation-and-Setup)** – Über den Marketplace (ab HA 2026.11), HACS oder manuell installieren
+1. **[Installation & Setup](Installation-and-Setup)** – Über den Marketplace (ab HA 2026.11) oder manuell installieren
 2. **[Konfiguration](Configuration)** – Integration einrichten
 3. **[Entities](Entities)** – Alle Sensoren, Schalter, Klima
 4. **[Sensoren verstehen](Sensors)** – Welche Daten bekomme ich?
@@ -226,7 +226,6 @@ Diese Integration ist vollständig mit Home Assistant 2026.x kompatibel:
 | GitHub Repository | https://github.com/Xerolux/violet-hass |
 | Issues & Bugs | https://github.com/Xerolux/violet-hass/issues |
 | Marketplace | https://www.home-assistant.io/integrations/marketplace/ |
-| HACS (HA < 2026.11) | https://hacs.xyz/ |
 | Home Assistant | https://www.home-assistant.io/ |
 | PoolDigital | https://www.pooldigital.de/ |
 | Community Forum | https://community.home-assistant.io/ |
@@ -235,5 +234,5 @@ Diese Integration ist vollständig mit Home Assistant 2026.x kompatibel:
 
 ---
 
-*Diese Wiki dokumentiert Version **2.8.1** der Violet Pool Controller Integration.*
-*Zuletzt aktualisiert: 2026-07-14*
+*Diese Wiki dokumentiert Version **2.8.2** der Violet Pool Controller Integration.*
+*Zuletzt aktualisiert: 2026-12-06*

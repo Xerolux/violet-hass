@@ -15,16 +15,17 @@ It depends on a separate API client package.
      (`violet-poolController-api>=0.0.41`); `requirements.txt` is the
      development mirror of that list, not what HA reads
 
-2. **`custom_components/violet_pool_controller/`** - Home Assistant custom integration (HACS)
+2. **`custom_components/violet_pool_controller/`** - Home Assistant custom integration (published through the Home Assistant Marketplace)
    - Exposes pool sensors, switches, climate, covers, etc. to HA
    - Depends on `violet-poolController-api` for hardware communication
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for full structure overview.
 **🔒 Security Model**: See [SECURITY.md](./SECURITY.md) for detailed security architecture and compliance.
 
-**Current Integration Version**: `2.8.1` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
+**Current Integration Version**: `2.8.2` (defined in `manifest.json`, `const.py`, `pyproject.toml` and `custom_components/violet_pool_controller/.version`)
 **Current API Version**: `0.0.41` (defined in the [`violet-poolController-api`](https://github.com/Xerolux/violet-poolController-api) repository; pinned in `manifest.json`, mirrored in `requirements.txt`)
 **Minimum Home Assistant Version**: `2026.11.0` (defined in `hacs.json`)
+**Marketplace catalog metadata**: `categories` (`water.pools_spas`) and `connectivity` (`network`) in `manifest.json`, validated by Hassfest and the HACS action; `hacs.json` is still required
 **Minimum Python Version**: Home Assistant runtime is managed by HA 2026.11.0+; standalone API package supports `>=3.12`
 
 ## Development Commands
@@ -88,6 +89,12 @@ pytest --cov=custom_components/violet_pool_controller --cov-report=html
 # Run single test function
 pytest tests/test_api.py::test_function_name -v
 ```
+
+> **Note:** `pytest` needs Linux or WSL. The official harness
+> (`pytest-homeassistant`) imports `fcntl`, which Windows does not provide, so
+> a native Windows run fails at collection with
+> `ModuleNotFoundError: No module named 'fcntl'`. `ruff` and `mypy` work on
+> Windows because they do not import Home Assistant at runtime.
 
 **Test Configuration** (`pytest.ini`):
 - `asyncio_mode = auto` - Automatic async/await handling
@@ -570,14 +577,15 @@ GitHub workflow `.github/workflows/validate.yml` runs:
 - Ruff linting on Python 3.12, 3.13 and 3.14 (the 3.12/3.13 legs are
   lint-only - they cannot install Home Assistant, which needs 3.14)
 - Mypy type checking and the full pytest suite on Python 3.14
-- Fixed Home Assistant lanes: 2026.11.3 (harness `pytest-homeassistant`
-  2026.11.3, lint/types/tests) and 2026.11.0 (harness 2026.11.0, tests),
+- Fixed Home Assistant lanes: 2026.12.0 (harness `pytest-homeassistant`
+  2026.12.0, lint/types/tests) and 2026.11.0 (harness 2026.11.0, tests),
   constrained by `requirements-ha-current.txt` and `requirements-ha-min.txt`.
 - `tox -e py314` runs current stable; `tox -e ha-min` runs the supported floor.
 - Schema imports go through `.validation.vol`, which imports probatio
   directly - the schema engine Home Assistant has used since 2026.9. Static
   types follow the current stable lane.
-- Hassfest and HACS validation
+- Hassfest and HACS validation, which also check the Marketplace catalog keys
+  (`categories`, `connectivity`) in `manifest.json`
 
 **Coverage**: the floor is `[tool.coverage.report] fail_under` in
 `pyproject.toml`. Raise it as tests are added; never lower it to make a build
@@ -704,7 +712,7 @@ violet-hass/
 │   ├── run-tests.sh                  # Test runner
 │   ├── start-ha-test.sh              # HA test instance launcher
 │   ├── check-ha-logs.sh              # Log checker
-│   ├── build_release.py              # Builds the HACS zip
+│   ├── build_release.py              # Builds the release zip for the Marketplace
 │   ├── quick-import-test.py          # Imports every module, reports failures
 │   └── live/                         # Live hardware checks (NOT tests)
 ├── blueprints/                       # Home Assistant blueprints
@@ -717,7 +725,7 @@ violet-hass/
 ├── CLAUDE.md                         # This file
 ├── README.md                         # Project README
 ├── CONTRIBUTING.md                   # Contribution guidelines
-├── hacs.json                         # HACS integration config
+├── hacs.json                         # Marketplace metadata (still named hacs.json)
 ├── requirements.txt                  # Runtime dependencies
 ├── requirements-dev.txt              # Development dependencies
 └── pytest.ini                        # Pytest configuration
@@ -759,7 +767,8 @@ German. The changelog entries up to and including **2.5.7** were written in
 German before this policy existed and are left as historical record; every
 entry from 2.5.8 onwards is English.
 
-**Why it is written down:** the project is published on HACS and read by
+**Why it is written down:** the project is published in the Home Assistant
+Marketplace and read by
 people who do not speak German. A German changelog turns straight into a
 German release page — `release.yml` lifts the version's changelog section
 verbatim — so the language choice in `CHANGELOG.md` is not an internal detail,
@@ -812,7 +821,7 @@ auto-generated notes from the merged PRs.
   - New Home Assistant version is released
   - New Python version is released
   - CI/CD pipeline fails due to compatibility issues
-- **CI versions:** `2026.11.3` (HA 2026.11.3) and `2026.11.0` (HA 2026.11.0), pinned in the HA constraint files
+- **CI versions:** `2026.12.0` (HA 2026.12.0) and `2026.11.0` (HA 2026.11.0), pinned in the HA constraint files
 - **Update command:** `pip install --upgrade pytest-homeassistant`
 
 ### Code Style

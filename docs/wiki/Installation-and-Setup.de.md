@@ -35,8 +35,8 @@
 
 | Anforderung | Mindest | Empfohlen |
 |-------------|---------|-----------|
-| Integration | 2.8.1 | 2.8.1 (aktuelles Release) |
-| Home Assistant | 2026.11.0 | 2026.11.x (aktuell) |
+| Integration | 2.8.2 | 2.8.2 (aktuelles Release) |
+| Home Assistant | 2026.11.0 | 2026.12.x (aktuell) |
 | Python | Wird von Home Assistant 2026.11.0+ bereitgestellt | Von Home Assistant verwaltet |
 | Netzwerk | Controller per HTTP erreichbar | Feste IP-Adresse (DHCP-Reservierung) |
 | Marketplace | Ab HA 2026.11 integriert | Marketplace |
@@ -44,23 +44,25 @@
 
 > **Hinweis**: HA 2026.11 ist die Untergrenze, weil die Integration deren APIs
 > direkt nutzt: Child Devices in der Device Registry und die nativen
-> Climate-Temperaturen. CI testet gegen 2026.11.0 und 2026.11.3. Ab Home
-> Assistant 2026.11 ist HACS als **Marketplace** in Home Assistant integriert
-> (**Einstellungen → Marketplace**); HACS selbst lässt sich dann nicht mehr
-> installieren.
+> Climate-Temperaturen. CI testet gegen 2026.11.0 und 2026.12.0.
 
 ---
 
 ## Methode 1: Marketplace (Empfohlen)
 
-Ab Home Assistant 2026.11 ist der Marketplace Teil von Home Assistant – es
-muss nichts mehr heruntergeladen oder eingerichtet werden. Er nutzt denselben
-Katalog und dieselbe `hacs.json` wie bisher HACS.
+Ab Home Assistant 2026.11 ist der **Marketplace** Teil von Home Assistant
+(**Einstellungen → Marketplace**) – es muss nichts mehr heruntergeladen oder
+eingerichtet werden. Du kommst von HACS? Home Assistant migriert deine
+HACS-Installationen automatisch, wenn es nach dem Update startet.
 
 ### Schritt 1: Integration finden
 
 1. Gehe zu **Einstellungen → Marketplace**
 2. Suche nach **"Violet Pool Controller"** und öffne die Repository-Seite
+
+Oder öffne die Repository-Seite direkt von hier:
+
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
 > **Noch nicht gelistet?** Der Katalog aktualisiert sich periodisch. Als
 > Fallback füge das Repository einmalig per Link hinzu: oben rechts
