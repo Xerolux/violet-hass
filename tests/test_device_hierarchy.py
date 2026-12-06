@@ -77,10 +77,11 @@ def coordinator():
     coord.device.controller_name = "Violet Pool Controller"
     coord.device.api_url = "192.168.178.55"
     coord.device.device_id = 1
-    coord.device.device_info = {
-        "identifiers": {_MAIN_IDENTIFIER},
-        "name": "Violet Pool Controller",
-    }
+    # The real device exposes a DeviceInfo, not a mapping.
+    coord.device.device_info = dr.DeviceInfo(
+        identifiers={_MAIN_IDENTIFIER},
+        name="Violet Pool Controller",
+    )
     return coord
 
 
@@ -150,24 +151,29 @@ class TestGroupResolution:
 
 
 class TestDeviceInfo:
-    """Test the DeviceInfo handed to entities."""
+    """Test the DeviceInfo handed to entities.
+
+    Device infos are dataclasses whose fields are read as attributes. Home
+    Assistant 2026.12 deprecates every dict-style use (removal announced for
+    HA Core 2027.12) and rejects it in test code on the spot.
+    """
 
     def test_entity_is_placed_on_its_sub_device(self, hass, config_entry, coordinator):
         """A DMX scene belongs to the lighting device, not the controller."""
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "DMX_SCENE1")
 
-        assert info["identifiers"] == {sub_device_identifier(config_entry, "lighting")}
-        assert "Lighting" in info["name"]
+        assert info.identifiers == {sub_device_identifier(config_entry, "lighting")}
+        assert "Lighting" in info.name
 
     def test_sub_device_links_to_the_controller(self, hass, config_entry, coordinator):
         """The sub-device must hang below the controller, not float free."""
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        assert dr.async_get(hass).async_get(info["parent_device_id"]) is not None
+        assert dr.async_get(hass).async_get(info.parent_device_id) is not None
         # The deprecated identifier-tuple link is never written any more.
-        assert "via_device" not in info
+        assert not hasattr(info, "via_device")
 
     def test_a_child_device_carries_no_hardware_identity(
         self, hass, config_entry, coordinator
@@ -176,10 +182,10 @@ class TestDeviceInfo:
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        assert "manufacturer" not in info
-        assert "model" not in info
-        assert "via_device_id" not in info
-        assert info["parent_device_id"]
+        # A child device info has no hardware fields at all, not even unset ones.
+        for hardware_field in ("manufacturer", "model", "via_device_id"):
+            assert not hasattr(info, hardware_field)
+        assert info.parent_device_id
 
     def test_parent_link_resolves_without_the_cache(self, hass, config_entry, coordinator):
         """The cached registry ids are an optimisation, not a requirement."""
@@ -190,7 +196,7 @@ class TestDeviceInfo:
         assert _main_device_id(hass, config_entry, coordinator) is not None
 
         info = build_device_info(hass, config_entry, coordinator, "PUMP")
-        assert dr.async_get(hass).async_get(info["parent_device_id"]) is not None
+        assert dr.async_get(hass).async_get(info.parent_device_id) is not None
 
     def test_an_entity_stays_on_the_controller_without_a_parent(
         self, hass, config_entry, coordinator
@@ -204,14 +210,14 @@ class TestDeviceInfo:
         with patch.object(device_hierarchy, "_main_device_id", return_value=None):
             info = build_device_info(hass, config_entry, coordinator, "PUMP")
 
-        assert info["identifiers"] == {_MAIN_IDENTIFIER}
+        assert info.identifiers == {_MAIN_IDENTIFIER}
 
     def test_unknown_key_stays_on_the_controller(self, hass, config_entry, coordinator):
         """Ungrouped entities keep the controller device."""
         async_precreate_devices(hass, config_entry, coordinator)
         info = build_device_info(hass, config_entry, coordinator, "SOMETHING_NEW")
 
-        assert info["identifiers"] == {_MAIN_IDENTIFIER}
+        assert info.identifiers == {_MAIN_IDENTIFIER}
 
     def test_grouping_can_be_switched_off(self, hass, config_entry, coordinator):
         """With the option off every entity stays on the controller."""
@@ -221,7 +227,7 @@ class TestDeviceInfo:
         assert is_grouping_enabled(config_entry) is False
 
         info = build_device_info(hass, config_entry, coordinator, "DMX_SCENE1")
-        assert info["identifiers"] == {_MAIN_IDENTIFIER}
+        assert info.identifiers == {_MAIN_IDENTIFIER}
 
     def test_grouping_is_on_by_default(self, config_entry):
         """Without an explicit option the hierarchy is active."""

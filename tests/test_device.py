@@ -69,8 +69,8 @@ class TestVioletPoolControllerDevice:
         """Test dass Controller-Name in device_info verwendet wird."""
         device_info = device.device_info
 
-        assert device_info["name"] == "Test Pool", "device_info sollte Controller-Name verwenden"
-        assert device_info["suggested_area"] == "Test Pool", (
+        assert device_info.name == "Test Pool", "device_info sollte Controller-Name verwenden"
+        assert device_info.suggested_area == "Test Pool", (
             "suggested_area sollte Controller-Name sein"
         )
 
@@ -78,15 +78,15 @@ class TestVioletPoolControllerDevice:
         """Test dass device_info bei Options-Änderung aktualisiert wird."""
         # Initial
         initial_info = device.device_info
-        assert initial_info["name"] == "Test Pool"
+        assert initial_info.name == "Test Pool"
 
         # Simuliere Options-Änderung
         device.controller_name = "Neuer Pool Name"
 
         # Device-Info sollte sofort neuen Namen zeigen (kein Caching!)
         updated_info = device.device_info
-        assert updated_info["name"] == "Neuer Pool Name"
-        assert updated_info["suggested_area"] == "Neuer Pool Name"
+        assert updated_info.name == "Neuer Pool Name"
+        assert updated_info.suggested_area == "Neuer Pool Name"
 
     def test_build_config_keys_always_includes_swversion_and_setpoints(self):
         """Every poll must include swversion and the setpoint keys."""
@@ -239,7 +239,7 @@ class TestHardwareModuleDetection:
         }
         device._firmware_version = "1.2.3"
 
-        model = device.device_info["model"]
+        model = device.device_info.model
 
         assert "Ext2" not in model
         assert "Relais-Erweiterung" in model
@@ -297,7 +297,7 @@ class TestStableDeviceIdentifier:
         )
         device = self._device(hass, entry, MagicMock())
 
-        assert device.device_info["identifiers"] == {(DOMAIN, entry.entry_id)}
+        assert device.device_info.identifiers == {(DOMAIN, entry.entry_id)}
 
     def test_identifier_survives_an_ip_change(self):
         """Two devices for the same entry share one identifier."""
@@ -307,14 +307,14 @@ class TestStableDeviceIdentifier:
             domain=DOMAIN,
             data={CONF_API_URL: "192.168.178.55", CONF_DEVICE_ID: 1},
         )
-        before = self._device(hass, entry, MagicMock()).device_info["identifiers"]
+        before = self._device(hass, entry, MagicMock()).device_info.identifiers
 
         entry_moved = MockConfigEntry(
             domain=DOMAIN,
             data={CONF_API_URL: "10.0.0.9", CONF_DEVICE_ID: 1},
             entry_id=entry.entry_id,
         )
-        after = self._device(hass, entry_moved, MagicMock()).device_info["identifiers"]
+        after = self._device(hass, entry_moved, MagicMock()).device_info.identifiers
 
         assert before == after
 
