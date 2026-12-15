@@ -12,7 +12,7 @@ from .runtime_data import async_get_coordinator
 from .safety_guard import SafetyGuard, create_safety_guard
 
 if TYPE_CHECKING:
-    from homeassistant.core import ServiceCall
+    from homeassistant.core import HomeAssistant, ServiceCall
 
 
 def _config_entry_ids(device: object) -> tuple[str, ...]:
@@ -35,7 +35,7 @@ def _config_entry_ids(device: object) -> tuple[str, ...]:
 class VioletServiceManager:
     """Manages all Violet Pool Controller services."""
 
-    def __init__(self, hass):
+    def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the service manager."""
         self.hass = hass
         # Centralised safety enforcement (cooldown locks + restart-safe

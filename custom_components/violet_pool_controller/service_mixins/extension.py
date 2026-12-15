@@ -75,43 +75,62 @@ class ExtensionServiceHandlersMixin:
                         device_id,
                     )
 
-                    async def _run_sequence() -> None:
+                    async def _run_sequence(
+                        target_api: Any = coordinator.device.api,
+                        target_scenes: list[str] = scenes,
+                        target_device_id: str = device_id,
+                    ) -> None:
                         try:
                             failed: list[str] = []
-                            for scene in scenes:
+                            for scene in target_scenes:
                                 try:
-                                    r_on = await coordinator.device.api.set_switch_state(
+                                    r_on = await target_api.set_switch_state(
                                         key=scene, action=ACTION_ON
                                     )
                                     if r_on.get("success") is not True:
                                         _LOGGER.warning(
-                                            "DMX scene %s ON failed: %s",
+                                            "DMX scene %s ON failed (device %s): %s",
                                             scene,
+                                            target_device_id,
                                             r_on.get("response"),
                                         )
                                         failed.append(scene)
                                     await asyncio.sleep(sequence_delay)
-                                    r_off = await coordinator.device.api.set_switch_state(
+                                    r_off = await target_api.set_switch_state(
                                         key=scene, action=ACTION_OFF
                                     )
                                     if r_off.get("success") is not True:
                                         _LOGGER.warning(
-                                            "DMX scene %s OFF failed: %s",
+                                            "DMX scene %s OFF failed (device %s): %s",
                                             scene,
+                                            target_device_id,
                                             r_off.get("response"),
                                         )
                                 except VioletPoolAPIError as exc:
-                                    _LOGGER.warning("DMX scene %s error: %s", scene, exc)
+                                    _LOGGER.warning(
+                                        "DMX scene %s error (device %s): %s",
+                                        scene,
+                                        target_device_id,
+                                        exc,
+                                    )
                                     failed.append(scene)
                             if failed:
                                 _LOGGER.warning(
-                                    "DMX sequence completed with failures: %s",
+                                    "DMX sequence completed with failures (device %s): %s",
+                                    target_device_id,
                                     ", ".join(failed),
                                 )
                             else:
-                                _LOGGER.info("DMX sequence completed successfully")
+                                _LOGGER.info(
+                                    "DMX sequence completed successfully (device %s)",
+                                    target_device_id,
+                                )
                         except Exception as exc:
-                            _LOGGER.error("DMX sequence background task crashed: %s", exc)
+                            _LOGGER.error(
+                                "DMX sequence background task crashed (device %s): %s",
+                                target_device_id,
+                                exc,
+                            )
 
                     self.hass.async_create_background_task(
                         _run_sequence(), f"violet_dmx_sequence_{device_id}"

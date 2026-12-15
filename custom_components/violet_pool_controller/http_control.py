@@ -214,11 +214,7 @@ class VioletControlClient:
         for key, value in config_updates.items():
             if isinstance(value, bool):
                 normalized_updates[key] = int(value)
-            elif (
-                isinstance(value, (int, float))
-                and key.endswith(("_use", "_enabled"))
-                and not key.endswith("_count")
-            ):
+            elif isinstance(value, (int, float)) and key.endswith(("_use", "_enabled")):
                 normalized_updates[key] = int(bool(value))
             else:
                 normalized_updates[key] = value

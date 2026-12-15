@@ -81,7 +81,7 @@ class CoverServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Cover control error: %s", err)
-                raise HomeAssistantError(f"Cover control failed: {err}")
+                raise HomeAssistantError(f"Cover control failed: {err}") from err
 
     async def handle_control_refill_http(self, call: ServiceCall) -> None:
         """Control water refill via HTTP setFunctionManually (NEW API).
