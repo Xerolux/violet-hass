@@ -1,4 +1,4 @@
-﻿> 🇬🇧 **English** | 🇩🇪 **[Deutsch](Diagnostics.de)**
+> 🇬🇧 **English** | 🇩🇪 **[Deutsch](Diagnostics.de)**
 
 ---
 
@@ -36,7 +36,7 @@ Basic integration information:
 
 ```json
 "integration": {
-  "version": "2.8.3",
+  "version": "2.8.4",
   "domain": "violet_pool_controller"
 }
 ```

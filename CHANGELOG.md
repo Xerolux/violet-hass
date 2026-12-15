@@ -17,6 +17,29 @@ anyone there either.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.4 (2026-12-15)
+
+### Bug Fixes
+
+- **Multi-controller DMX sequence closure bug fixed.** The background task
+  running a DMX scene sequence now binds its target controller API, scene list,
+  and device ID per iteration instead of capturing loop variables by late
+  binding, so multi-device service calls execute on every targeted controller.
+- **Empty dosing daytime updates are skipped.** Calling
+  `handle_set_dosing_daytime` without `day_start` or `day_end` now logs a
+  warning and returns early instead of sending an empty `set_config({})`
+  request.
+
+### Improvements & Cleanup
+
+- **Preserved exception chains in service handlers.** Cover, dosing, and pump
+  service error handlers now use `raise HomeAssistantError(...) from err` so
+  original tracebacks are retained for diagnostics.
+- **Code quality and typing polish.** Removed a redundant key-suffix check in
+  `VioletControlClient.set_config`, added explicit `strict=False` to the
+  diagnostics snapshot `zip()`, and added the missing `HomeAssistant` type
+  annotation on `VioletServiceManager.__init__`.
+
 ## Version 2.8.3 (2026-12-06)
 
 ### Improvements

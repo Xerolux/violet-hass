@@ -1,4 +1,4 @@
-﻿> 🇩🇪 **Deutsch** | 🇬🇧 **[English](Installation-and-Setup)**
+> 🇩🇪 **Deutsch** | 🇬🇧 **[English](Installation-and-Setup)**
 
 ---
 
@@ -35,7 +35,7 @@
 
 | Anforderung | Mindest | Empfohlen |
 |-------------|---------|-----------|
-| Integration | 2.8.3 | 2.8.3 (aktuelles Release) |
+| Integration | 2.8.4 | 2.8.4 (aktuelles Release) |
 | Home Assistant | 2026.11.0 | 2026.12.x (aktuell) |
 | Python | Wird von Home Assistant 2026.11.0+ bereitgestellt | Von Home Assistant verwaltet |
 | Netzwerk | Controller per HTTP erreichbar | Feste IP-Adresse (DHCP-Reservierung) |
