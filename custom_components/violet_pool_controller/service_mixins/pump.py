@@ -162,7 +162,7 @@ class PumpServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Pump control error: %s", err)
-                raise HomeAssistantError(f"Pump control failed: {err}")
+                raise HomeAssistantError(f"Pump control failed: {err}") from err
 
     async def handle_control_backwash_http(self, call: ServiceCall) -> None:
         """Control backwash via HTTP setFunctionManually (NEW API).

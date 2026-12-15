@@ -238,7 +238,7 @@ class DosingServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Dosing config error: %s", err)
-                raise HomeAssistantError(f"Failed to update dosing config: {err}")
+                raise HomeAssistantError(f"Failed to update dosing config: {err}") from err
 
     async def handle_set_dosing_target(self, call: ServiceCall) -> None:
         """Set dosing system target value (ppm, pH, etc.)."""
@@ -273,7 +273,7 @@ class DosingServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Dosing target error: %s", err)
-                raise HomeAssistantError(f"Failed to set dosing target: {err}")
+                raise HomeAssistantError(f"Failed to set dosing target: {err}") from err
 
     async def handle_set_dosing_daytime(self, call: ServiceCall) -> None:
         """Set dosing day/night mode times."""
@@ -293,6 +293,13 @@ class DosingServiceHandlersMixin:
         if day_end:
             config_updates[f"{prefix}_daytime_off"] = day_end
 
+        if not config_updates:
+            _LOGGER.warning(
+                "Dosing daytime called for %s without day_start or day_end; nothing to update",
+                dosing_system,
+            )
+            return
+
         for coordinator in coordinators:
             try:
                 control = VioletControlClient(coordinator.device.api)
@@ -311,7 +318,7 @@ class DosingServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Dosing daytime error: %s", err)
-                raise HomeAssistantError(f"Failed to set dosing daytime: {err}")
+                raise HomeAssistantError(f"Failed to set dosing daytime: {err}") from err
 
     async def handle_set_dosing_max_daily(self, call: ServiceCall) -> None:
         """Set maximum daily dosing amount."""
@@ -342,7 +349,7 @@ class DosingServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Dosing max daily error: %s", err)
-                raise HomeAssistantError(f"Failed to set dosing max daily: {err}")
+                raise HomeAssistantError(f"Failed to set dosing max daily: {err}") from err
 
     async def handle_enable_dosing(self, call: ServiceCall) -> None:
         """Enable/disable dosing system."""
@@ -375,5 +382,5 @@ class DosingServiceHandlersMixin:
 
             except Exception as err:
                 _LOGGER.error("Dosing enable error: %s", err)
-                raise HomeAssistantError(f"Failed to enable/disable dosing: {err}")
+                raise HomeAssistantError(f"Failed to enable/disable dosing: {err}") from err
 

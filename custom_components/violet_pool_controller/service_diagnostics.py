@@ -570,7 +570,7 @@ class VioletDiagnosticServiceHandlers:
                             if key in snapshot:
                                 details.append(f"{key}: {snapshot[key]}")
                     else:
-                        for key, value in zip(_POLL_SNAPSHOT_FIELDS, snapshot):
+                        for key, value in zip(_POLL_SNAPSHOT_FIELDS, snapshot, strict=False):
                             if value is not None:
                                 details.append(f"{key}: {value}")
 
