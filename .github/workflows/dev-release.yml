@@ -117,7 +117,7 @@ jobs:
           } > dev-release-notes.md
 
       - name: Publish dev release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           tag_name: ${{ steps.release.outputs.tag }}
           target_commitish: ${{ github.event.workflow_run.head_sha }}
