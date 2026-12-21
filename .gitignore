@@ -1,3 +1,9 @@
+# Local Docker test credentials: real controller passwords, never tracked
+/tests/docker/test_credentials.txt
+
+# Mimosa security-scanner state written by the local hooks
+/.mimosa/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
