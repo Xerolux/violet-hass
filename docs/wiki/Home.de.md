@@ -230,7 +230,7 @@ Diese Integration ist vollständig mit Home Assistant 2026.x kompatibel:
 | PoolDigital | https://www.pooldigital.de/ |
 | Community Forum | https://community.home-assistant.io/ |
 | Discord | https://discord.gg/Qa5fW2R |
-| Buy Me a Coffee | https://buymeacoffee.com/xerolux |
+| Support | https://xerolux.github.io/violet-hass/#support |
 
 ---
 
