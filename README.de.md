@@ -60,9 +60,9 @@
 
 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
-> Die Integration benötigt Home Assistant 2026.12 oder neuer. Der
-> **Marketplace** ist darin integriert. Auf älteren Versionen öffnet der
-> Button HACS, diese Versionen liegen aber unter dem unterstützten Minimum.
+> Der **Marketplace** ist ab Home Assistant 2026.11 integriert.
+> Violet 2.8.5 benötigt Home Assistant 2026.12.0 oder neuer.
+> Wenn du noch Home Assistant 2026.11 nutzt, bleibe bis zum Home-Assistant-Update bei Violet 2.8.4.
 
 **Marketplace (integriert, keine Zusatzinstallation):**
 ```
