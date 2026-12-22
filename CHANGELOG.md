@@ -32,6 +32,8 @@ rolling back is safe, and what is worth switching on.
 
 ### ⚠️ Upgrade notes
 
+- **⚠️ Breaking: Home Assistant 2026.12 or newer is required.** Do not update to 2.8.5 on Home Assistant 2026.11 or older: the integration imports `Undefined` and `UpdateFailedUnreachable`, which Home Assistant introduced in 2026.12, so it no longer loads there. Update Home Assistant first, or stay on 2.8.4.
+- **Rolling back to 2.8.4 restores support for Home Assistant 2026.11.** No entry, option or setting is migrated by this release, so a rollback changes nothing else — it can only bring back the stray discovery card described below.
 - **A stray "discovered" card goes away on its own.** After the update, reload the integration once (Settings → Devices & services → your Violet → ⋮ → Reload) or restart Home Assistant. The setup now dismisses a discovery that is still waiting for a controller any entry already points at. No setting or entry changes.
 
 ### 🐛 Bugfixes
