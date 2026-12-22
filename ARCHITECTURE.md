@@ -320,7 +320,7 @@ See [SECURITY.md](./SECURITY.md) for full architecture.
 
 ### Continuous Integration
 - Python 3.12-3.14 matrix: ruff on all three, mypy + pytest + coverage on 3.14
-- Home Assistant: the harness pin (currently 2026.12.0), floor 2026.11.0
+- Home Assistant: the harness pin (2026.12.0), which is also the floor
 - Security scanning (CodeQL, TruffleHog, Trivy)
 
 ---
@@ -377,7 +377,7 @@ recent activity without touching the log configuration.
 ## Deployment
 
 ### Home Assistant Integration
-- **Minimum HA**: 2026.11.0 (declared in `hacs.json`; Python is whatever that
+- **Minimum HA**: 2026.12.0 (declared in `hacs.json`; Python is whatever that
   release manages)
 - **Distribution**: built-in Marketplace (HA 2026.11+) + GitHub releases
 - **Installation**: Marketplace → search "Violet Pool Controller" → Install

@@ -4,8 +4,14 @@
 > If it makes life with your pool easier and you would like to support the
 > development, I would be delighted. No obligation, but hugely motivating! 😊☕
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Buy%20me%20a%20coffee!-yellow?logo=buy-me-a-coffee&style=for-the-badge)](https://buymeacoffee.com/xerolux)
-[![PayPal](https://img.shields.io/badge/PayPal-Thanks%20for%20your%20support!-blue?logo=paypal&style=for-the-badge)](https://paypal.me/xerolux)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/xerolux)
+[![Join on Patreon](https://img.shields.io/badge/Join%20on-Patreon-141518?logo=patreon&logoColor=white&style=for-the-badge)](https://www.patreon.com/c/Xerolux)
+[![Tip on Ko-fi](https://img.shields.io/badge/Tip%20on%20Ko--fi-ff5e5b?logo=ko-fi&logoColor=white&style=for-the-badge)](https://ko-fi.com/xerolux)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-xerolux-ffdd00?logo=buy-me-a-coffee&logoColor=black&style=for-the-badge)](https://www.buymeacoffee.com/xerolux)
+[![PayPal](https://img.shields.io/badge/PayPal-xerolux-0070ba?logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/xerolux)
+[![Tesla Referral](https://img.shields.io/badge/Tesla-Referral-cc0000?logo=tesla&logoColor=white&style=for-the-badge)](https://ts.la/sebastian564489)
+
+⭐ **[Leave a star on GitHub](https://github.com/Xerolux/violet-hass/stargazers)**
 
 ---
 
@@ -14,8 +20,31 @@ This changelog is written in English (see the language policy in
 GitHub release page automatically — what is not written here is not told to
 anyone there either.
 
+Each entry leads with its upgrade notes: what changes on update, whether
+rolling back is safe, and what is worth switching on.
+
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
+
+## Version 2.8.5 (2026-12-22)
+
+2.8.5 stops Home Assistant from offering a controller that is already set up as a second, discovered device, and raises the minimum to Home Assistant 2026.12.
+
+### ⚠️ Upgrade notes
+
+- **A stray "discovered" card goes away on its own.** After the update, reload the integration once (Settings → Devices & services → your Violet → ⋮ → Reload) or restart Home Assistant. The setup now dismisses a discovery that is still waiting for a controller any entry already points at. No setting or entry changes.
+
+### 🐛 Bugfixes
+
+- **A controller set up by hand is no longer offered as a second device.** Home Assistant starts a discovery flow as soon as a controller announces itself, and it keeps that flow waiting under "Discovered" — shown as `violet-2._http._tcp.local` — until someone answers it. Whoever set the controller up through "Add Integration" instead left that flow behind: Home Assistant starts no second flow for the same service while one is waiting, so the flow's own "already configured" check never ran again and the card stayed for good. Setting up an entry now aborts such waiting discoveries of that controller, by IP address or hostname alike. A discovery of a controller that is not set up is still offered.
+
+### 💼 Maintenance
+
+- **Home Assistant 2026.12 is now the minimum.** `hacs.json`, the requirements and the five automation blueprints declare 2026.12.0, so Home Assistant no longer imports a blueprint into an installation the integration does not run on. The compatibility shims that resolved `Undefined` and `UpdateFailedUnreachable` on 2026.11 are gone; both are imported from Home Assistant directly. CI runs one Home Assistant lane, 2026.12.0, and the separate floor lane is removed.
+
+### ❤️ Thanks
+
+- **H-R reported the second discovered controller on the poolsteuerung.de forum**, with a screenshot of the card under "Discovered" (22 December 2026).
 
 ## Version 2.8.4 (2026-12-15)
 

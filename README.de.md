@@ -60,8 +60,8 @@
 
 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
-> Die Integration benötigt Home Assistant 2026.11 oder neuer. Ab dieser
-> Version ist der **Marketplace** integriert. Auf älteren Versionen öffnet der
+> Die Integration benötigt Home Assistant 2026.12 oder neuer. Der
+> **Marketplace** ist darin integriert. Auf älteren Versionen öffnet der
 > Button HACS, diese Versionen liegen aber unter dem unterstützten Minimum.
 
 **Marketplace (integriert, keine Zusatzinstallation):**
@@ -103,10 +103,10 @@ Die vollständige Dokumentation befindet sich im **[Wiki][wiki]**:
 
 ## 🔑 Voraussetzungen
 
-- Home Assistant **2026.11.0+** (getestet gegen 2026.11.0 und 2026.12.0)
+- Home Assistant **2026.12.0+** (getestet gegen 2026.12.0)
 - Installation über den integrierten **Marketplace** (ab Home Assistant 2026.11)
 - Violet Pool Controller im lokalen Netzwerk erreichbar
-- Python-Laufzeit wird von Home Assistant 2026.11.0+ bereitgestellt
+- Python-Laufzeit wird von Home Assistant 2026.12.0+ bereitgestellt
 - Standalone-API-Paket unterstützt Python 3.12+
 
 ---

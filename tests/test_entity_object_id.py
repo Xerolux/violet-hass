@@ -13,13 +13,13 @@ from unittest.mock import MagicMock
 import pytest
 from homeassistant.components.sensor import SensorEntityDescription
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.helpers.typing import Undefined
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
-from custom_components.violet_pool_controller.compat import Undefined  # noqa: E402
 from custom_components.violet_pool_controller.entity import (  # noqa: E402
     VioletPoolControllerEntity,
     strip_redundant_device_prefix,

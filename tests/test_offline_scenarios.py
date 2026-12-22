@@ -11,10 +11,9 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import aiohttp
 import pytest
-from homeassistant.helpers.update_coordinator import UpdateFailed
+from homeassistant.helpers.update_coordinator import UpdateFailed, UpdateFailedUnreachable
 from violet_poolcontroller_api.api import VioletPoolAPIError, VioletTimeoutError
 
-import custom_components.violet_pool_controller.compat as compat
 from custom_components.violet_pool_controller.device import VioletPoolControllerDevice
 from custom_components.violet_pool_controller.error_handler import ErrorType
 
@@ -458,16 +457,14 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
     Home Assistant 2026.12 introduced ``UpdateFailedUnreachable`` for polls
     that fail because the device is unreachable - a device that was turned
     off - which the coordinator logs at info instead of error level. Which
-    failures count is decided by the error classification, and the class
-    itself comes from the compat shim, so these tests hold on the 2026.11
-    floor as well, where the shim is plain ``UpdateFailed``.
+    failures count is decided by the error classification.
     """
 
     def test_timeout_is_unreachable(self, device):
         """A poll that timed out got no answer at all."""
         error = device._record_failure("timeout", TimeoutError("Connection timeout"))
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
         assert isinstance(error, UpdateFailed)
 
     def test_connection_error_is_unreachable(self, device):
@@ -476,7 +473,7 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
             "cannot connect", aiohttp.ClientError("Connection refused")
         )
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
 
     def test_wrapped_connection_refusal_is_unreachable(self, device):
         """What the API client raises when the connection is refused.
@@ -495,7 +492,7 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
             ),
         )
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
 
     def test_wrapped_dns_failure_is_unreachable(self, device):
         """A hostname that no longer resolves never reached the controller."""
@@ -507,7 +504,7 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
             ),
         )
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
 
     def test_wrapped_total_budget_timeout_is_unreachable(self, device):
         """A VioletTimeoutError whose inner TimeoutError has an empty text.
@@ -520,7 +517,7 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
             "timed out", VioletTimeoutError("Request to /getReadings timed out: ")
         )
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
 
     def test_raw_connection_refusal_with_real_wording_is_unreachable(
         self, device
@@ -540,7 +537,7 @@ class TestUnreachableFailuresRaiseTheQuieterClass:
             ),
         )
 
-        assert type(error) is compat.UpdateFailedUnreachable
+        assert type(error) is UpdateFailedUnreachable
 
     def test_wrapped_certificate_failure_keeps_the_plain_class(self, device):
         """A TLS certificate problem means the controller was reached."""

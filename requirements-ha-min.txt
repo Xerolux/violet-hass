@@ -1,7 +1,0 @@
-# Constraints for the oldest supported Home Assistant series.
-homeassistant==2026.11.0
-pytest-homeassistant==2026.11.0
-# Same reason as in requirements-ha-current.txt: this harness version still
-# patches habluetooth.util.recover_adapter, which habluetooth 10.0.0 removed.
-# The harness pins this version in its "bluetooth" extra.
-habluetooth==7.1.2

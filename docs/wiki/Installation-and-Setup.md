@@ -35,16 +35,16 @@
 
 | Requirement | Minimum | Recommended |
 |-------------|---------|-------------|
-| Integration | 2.8.4 | 2.8.4 (latest release) |
-| Home Assistant | 2026.11.0 | 2026.12.x (current) |
-| Python | Provided by Home Assistant 2026.11.0+ | Managed by Home Assistant |
+| Integration | 2.8.5 | 2.8.5 (latest release) |
+| Home Assistant | 2026.12.0 | 2026.12.x (current) |
+| Python | Provided by Home Assistant 2026.12.0+ | Managed by Home Assistant |
 | Network | Controller reachable via HTTP | Static IP address (DHCP reservation) |
 | Marketplace | Built into HA 2026.11+ | Marketplace |
 | Storage | <10 MB | – |
 
-> **Note**: Home Assistant 2026.11 is the floor because the integration now
-> targets its APIs directly: child devices in the device registry and the
-> native climate temperatures. CI runs against 2026.11.0 and 2026.12.0.
+> **Note**: Home Assistant 2026.12 is the floor because the integration
+> targets its APIs directly: child devices in the device registry, the
+> native climate temperatures and `UpdateFailedUnreachable`. CI runs against 2026.12.0.
 
 ---
 
