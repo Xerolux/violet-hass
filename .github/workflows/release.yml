@@ -208,7 +208,7 @@ jobs:
           parts.append(section)
           parts.append(
               "### Installation\n\n"
-              "Update through the Marketplace (Home Assistant 2026.11+), or "
+              "Update through the Marketplace (Home Assistant 2026.12+), or "
               "download `violet_pool_controller.zip` for a manual installation."
           )
           parts.append(

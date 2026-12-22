@@ -26,7 +26,11 @@ from homeassistant.helpers.issue_registry import (
     async_create_issue,
     async_delete_issue,
 )
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 from violet_poolcontroller_api.api import (
     VioletAuthError,
@@ -36,7 +40,6 @@ from violet_poolcontroller_api.api import (
 from violet_poolcontroller_api.readings import VioletReadings
 
 from .auth_guard import AuthReportingAPI
-from .compat import UpdateFailedUnreachable
 from .config_entry_helpers import (
     extract_api_host,
     get_entry_value,
@@ -550,8 +553,6 @@ class VioletPoolControllerDevice:
             )
 
         if error_info.error_type in _UNREACHABLE_ERROR_TYPES:
-            # compat resolves the name to UpdateFailed itself on the 2026.11
-            # floor, so this changes nothing there.
             return UpdateFailedUnreachable(message)
         return UpdateFailed(message)
 

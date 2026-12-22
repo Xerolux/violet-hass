@@ -18,10 +18,10 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.typing import Undefined
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
-from .compat import Undefined
 from .const import RELABELLED_ENTITY_IDS
 from .device import VioletPoolDataUpdateCoordinator
 from .device_hierarchy import build_device_info
@@ -29,12 +29,6 @@ from .state_constants import ON_STATES, get_state_definition
 
 # CoordinatorEntity is generic in the type stubs but not subscriptable at runtime.
 if TYPE_CHECKING:
-    # Annotation-only import: resolved by static checkers against the minimum
-    # supported release, where the sentinel type is still spelled
-    # UndefinedType. Never imported at runtime, so it cannot trip the
-    # deprecation warning HA Core 2026.12+ logs for that alias.
-    from homeassistant.helpers.typing import UndefinedType
-
     _VioletCoordinatorEntity = CoordinatorEntity[VioletPoolDataUpdateCoordinator]
 else:
     _VioletCoordinatorEntity = CoordinatorEntity
@@ -234,7 +228,7 @@ def parse_state_code(raw_state: Any) -> int | None:
 
 def strip_redundant_device_prefix(
     name: Any, *device_names: str | None
-) -> str | UndefinedType | None:
+) -> str | Undefined | None:
     """Strip repeated device/controller prefixes from an entity name.
 
     Home Assistant already prepends the device name when ``has_entity_name`` is
@@ -244,8 +238,8 @@ def strip_redundant_device_prefix(
 
     ``None`` and the "no name set" sentinel are passed through untouched. The
     sentinel is the default of ``EntityDescription.name``; stringifying it
-    would name the entity after the sentinel (``UndefinedType._singleton`` on
-    HA Core 2026.11) instead of letting Home Assistant fall back to the
+    would name the entity after the sentinel (``Undefined._singleton`` on
+    HA Core 2026.12) instead of letting Home Assistant fall back to the
     device name.
     """
     if name is None or name is Undefined:

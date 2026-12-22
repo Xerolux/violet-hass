@@ -51,10 +51,10 @@ Das **Violet Pool Controller Home Assistant Integration** verbindet [Home Assist
 | Feature | Details |
 |---------|---------|
 | **Protokoll** | HTTP/HTTPS, lokales Polling |
-| **HA-Mindestversion** | 2026.11.0 |
+| **HA-Mindestversion** | 2026.12.0 |
 | **Getestet bis** | 2026.12.0 |
-| **Python** | Wird von Home Assistant 2026.11.0+ bereitgestellt |
-| **Integration-Version** | 2.8.4 |
+| **Python** | Wird von Home Assistant 2026.12.0+ bereitgestellt |
+| **Integration-Version** | 2.8.5 |
 | **API-Paket** | violet-poolController-api ≥ 0.0.41 (PyPI) |
 | **Lizenz** | AGPL-3.0-or-later |
 | **Quality Scale** | Platinum |
@@ -234,5 +234,5 @@ Diese Integration ist vollständig mit Home Assistant 2026.x kompatibel:
 
 ---
 
-*Diese Wiki dokumentiert Version **2.8.4** der Violet Pool Controller Integration.*
+*Diese Wiki dokumentiert Version **2.8.5** der Violet Pool Controller Integration.*
 *Zuletzt aktualisiert: 2026-12-06*

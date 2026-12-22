@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
+from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
@@ -25,6 +26,7 @@ from homeassistant.exceptions import (
 from homeassistant.helpers import aiohttp_client
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from violet_poolcontroller_api.api import VioletPoolAPI
 
 from .config_entry_helpers import (
@@ -539,6 +541,43 @@ def _backfill_unique_id(hass: HomeAssistant, entry: ConfigEntry) -> None:
         unique_id,
     )
 
+
+def _dismiss_stale_discoveries(hass: HomeAssistant) -> None:
+    """Abort discovery flows that wait for a controller set up meanwhile.
+
+    Home Assistant starts no second flow for a service while one is still in
+    progress. A flow that was waiting for the user when the controller was
+    set up by hand therefore never runs ``async_step_zeroconf`` again and
+    never reaches its "already configured" check - it keeps offering the
+    controller as a second device. Reported on the forum as
+    "violet-2._http._tcp.local" under discovered devices.
+
+    Runs on every setup: the flow also survives a restart.
+    """
+    # The config flow module is otherwise loaded by Home Assistant on demand.
+    from .config_flow import ConfigFlow
+
+    configured: set[str] = set()
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        configured |= ConfigFlow._entry_hosts(entry)
+    if not configured:
+        return
+
+    def _targets_a_configured_host(discovery: ZeroconfServiceInfo) -> bool:
+        return bool(ConfigFlow._discovery_hosts(discovery) & configured)
+
+    flow_manager = hass.config_entries.flow
+    for flow in flow_manager.async_progress_by_init_data_type(
+        ZeroconfServiceInfo, _targets_a_configured_host
+    ):
+        if flow["handler"] != DOMAIN or flow["context"].get("source") != config_entries.SOURCE_ZEROCONF:
+            continue
+        _LOGGER.info(
+            "Dismissing the discovery of %s: its controller is already configured",
+            flow["context"].get("title_placeholders", {}).get("name", "a Violet controller"),
+        )
+        flow_manager.async_abort(flow["flow_id"])
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Violet Pool Controller from a config entry.
 
@@ -560,6 +599,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
 
     _backfill_unique_id(hass, entry)
+    _dismiss_stale_discoveries(hass)
 
     # Extract configuration
     config = _extract_config(entry)

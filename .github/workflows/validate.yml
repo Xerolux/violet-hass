@@ -101,11 +101,6 @@ jobs:
             label: HA 2026.12.0, lint, types and tests
             allow-prereleases: false
 
-          - python-version: '3.14'
-            tox-env: ha-min
-            label: HA 2026.11.0 tests
-            allow-prereleases: false
-
     steps:
       - uses: actions/checkout@v7
 
@@ -119,7 +114,6 @@ jobs:
             requirements.txt
             requirements-dev.txt
             requirements-ha-current.txt
-            requirements-ha-min.txt
             tox.ini
 
       - name: Install tox

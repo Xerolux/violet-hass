@@ -11,18 +11,37 @@ These checks handle:
 - url schemes (http://, https://) and ports
 - hostnames vs IP addresses
 - ZeroconfServiceInfo objects with hostname, name, and ip_addresses
+
+A third guard aborts a discovery flow that kept waiting while its controller
+was set up by hand: Home Assistant starts no second flow for a service while
+one is still in progress, so a flow waiting at ``zeroconf_confirm`` never
+reaches the checks above once the entry exists.
 """
 
 from __future__ import annotations
 
 import ipaddress
-from unittest.mock import MagicMock
+from collections.abc import Awaitable
+from unittest.mock import AsyncMock, MagicMock, patch
 
+import pytest
+from homeassistant import config_entries
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
+from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.violet_pool_controller import _backfill_unique_id
+import custom_components.violet_pool_controller as integration
+from custom_components.violet_pool_controller import (
+    _backfill_unique_id,
+    _dismiss_stale_discoveries,
+    async_setup_entry,
+)
 from custom_components.violet_pool_controller.config_flow import ConfigFlow
-from custom_components.violet_pool_controller.const import CONF_API_URL, CONF_DEVICE_ID
+from custom_components.violet_pool_controller.const import (
+    CONF_API_URL,
+    CONF_DEVICE_ID,
+    DOMAIN,
+)
 
 
 def _entry(data: dict, unique_id: str | None = None) -> MagicMock:
@@ -193,3 +212,101 @@ class TestHostAlreadyConfigured:
 
     def test_no_entries_at_all(self) -> None:
         assert not self._flow([])._host_already_configured("192.168.1.50")
+
+
+def _discovery(ip: str) -> ZeroconfServiceInfo:
+    """What Home Assistant hands the flow for a controller calling itself violet-2."""
+    return ZeroconfServiceInfo(
+        ip_address=ipaddress.ip_address(ip),
+        ip_addresses=[ipaddress.ip_address(ip)],
+        port=80,
+        hostname="violet-2.local.",
+        name="violet-2._http._tcp.local.",
+        type="_http._tcp.local.",
+        properties={},
+    )
+
+
+async def _pending_discovery(hass, discovery: ZeroconfServiceInfo) -> str:
+    """Start a discovery before any entry exists, so that it waits for the user."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": config_entries.SOURCE_ZEROCONF},
+        data=discovery,
+    )
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "zeroconf_confirm"
+    return result["flow_id"]
+
+
+def _is_waiting(hass, flow_id: str) -> bool:
+    return any(flow["flow_id"] == flow_id for flow in hass.config_entries.flow.async_progress())
+
+
+def _configured(hass, host: str) -> MockConfigEntry:
+    entry = MockConfigEntry(domain=DOMAIN, data={CONF_API_URL: host, CONF_DEVICE_ID: 1})
+    entry.add_to_hass(hass)
+    return entry
+
+
+class TestStaleDiscoveryFlows:
+    """The third guard: waiting discoveries of controllers set up meanwhile."""
+
+    async def test_the_waiting_discovery_is_dismissed(self, hass) -> None:
+        """Reported on the forum: "violet-2._http._tcp.local" offered as a second controller."""
+        flow_id = await _pending_discovery(hass, _discovery("192.168.1.50"))
+        _configured(hass, "192.168.1.50")
+
+        _dismiss_stale_discoveries(hass)
+
+        assert not _is_waiting(hass, flow_id)
+
+    async def test_one_for_another_controller_keeps_waiting(self, hass) -> None:
+        """A genuinely new controller must still be offered."""
+        flow_id = await _pending_discovery(hass, _discovery("192.168.1.51"))
+        _configured(hass, "192.168.1.50")
+
+        _dismiss_stale_discoveries(hass)
+
+        assert _is_waiting(hass, flow_id)
+
+    async def test_matched_by_hostname_when_the_address_differs(self, hass) -> None:
+        flow_id = await _pending_discovery(hass, _discovery("192.168.1.99"))
+        _configured(hass, "violet-2.local")
+
+        _dismiss_stale_discoveries(hass)
+
+        assert not _is_waiting(hass, flow_id)
+
+    async def test_nothing_is_dismissed_without_an_entry(self, hass) -> None:
+        flow_id = await _pending_discovery(hass, _discovery("192.168.1.50"))
+
+        _dismiss_stale_discoveries(hass)
+
+        assert _is_waiting(hass, flow_id)
+
+    @pytest.mark.parametrize("controller_reachable", [True, False])
+    async def test_setting_up_the_entry_runs_it(self, hass, controller_reachable) -> None:
+        """The manual setup path ends here, so this is where the forum case is caught."""
+        flow_id = await _pending_discovery(hass, _discovery("192.168.1.50"))
+        entry = _configured(hass, "192.168.1.50")
+        set_up_device: AsyncMock = AsyncMock(return_value=MagicMock())
+        if not controller_reachable:
+            set_up_device.side_effect = integration.ConfigEntryNotReady("offline")
+        hass.config_entries.async_forward_entry_setups = AsyncMock()
+
+        def _set_up() -> Awaitable[None]:
+            return async_setup_entry(hass, entry)
+
+        with (
+            patch.object(integration, "async_setup_device", new=set_up_device),
+            patch.object(integration, "VioletPoolAPI", autospec=True),
+        ):
+            if controller_reachable:
+                await _set_up()
+            else:
+                # An unreachable controller must not keep the stale card alive
+                with pytest.raises(integration.ConfigEntryNotReady):
+                    await _set_up()
+
+        assert not _is_waiting(hass, flow_id)
