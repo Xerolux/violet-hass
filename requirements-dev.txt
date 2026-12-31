@@ -4,7 +4,7 @@
 # tox.ini installs it instead of repeating the list, and CLAUDE.md documents
 # these same floors. Do not add a second copy of a floor anywhere else.
 #
-# Tested against Home Assistant 2026.12.0 on Python 3.14, the minimum and
+# Tested against Home Assistant 2027.1 on Python 3.14, the minimum and
 # current series alike.
 -r requirements.txt
 
@@ -24,7 +24,7 @@ pytest-asyncio>=1.4.0
 # Check for updates when a new Home Assistant or Python version is released.
 # tox/CI constrain this to a reproducible stable HA lane; keep the floor and
 # the constraint in step.
-pytest-homeassistant>=2026.12.0
+pytest-homeassistant>=2027.1.0b0
 
 # The discovery tests import zeroconf directly. Home Assistant pulls it in as a
 # runtime dependency, but naming it here keeps the import explicit.

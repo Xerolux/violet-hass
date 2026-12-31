@@ -514,6 +514,8 @@ def _backfill_unique_id(hass: HomeAssistant, entry: ConfigEntry) -> None:
     Runs on every setup rather than in ``async_migrate_entry``: the affected
     entries are already at the current version, so a version-gated migration
     would never reach them.
+
+    An id that another entry already has is not assigned; see below.
     """
     if entry.unique_id:
         return
@@ -534,6 +536,27 @@ def _backfill_unique_id(hass: HomeAssistant, entry: ConfigEntry) -> None:
         device_id = 1
 
     unique_id = f"{norm_host}-{device_id}"
+
+    # Home Assistant 2027.1 no longer loads an entry whose unique id another
+    # entry of this integration already has: at start it backs that entry up
+    # and removes it, devices and entities included. The discovery flow used
+    # to offer a controller whose entry had no unique id over and over, so a
+    # second entry can exist for it that carries exactly this id. Leave this
+    # one without an id then - discovery still matches it by host through
+    # ``_host_already_configured``.
+    for other in hass.config_entries.async_entries(DOMAIN):
+        if other is not entry and other.unique_id == unique_id:
+            _LOGGER.warning(
+                "Entry '%s' gets no unique id: entry '%s' already has %s for this "
+                "controller. Home Assistant 2027.1 removes entries that share a "
+                "unique id, so remove the duplicate entry in Settings > Devices & "
+                "services",
+                entry.title,
+                other.title,
+                unique_id,
+            )
+            return
+
     hass.config_entries.async_update_entry(entry, unique_id=unique_id)
     _LOGGER.info(
         "Assigned unique id %s to an entry that had none; discovery will stop "

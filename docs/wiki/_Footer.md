@@ -1,3 +1,3 @@
 ---
-**Violet Pool Controller** v2.8.5 · [Website](https://xerolux.github.io/violet-hass/) · [Docs](https://xerolux.github.io/violet-hass/docs/#/home) · [GitHub](https://github.com/Xerolux/violet-hass) · [Issues](https://github.com/Xerolux/violet-hass/issues) · [Marketplace](https://www.home-assistant.io/integrations/marketplace/) · License: AGPL-3.0-or-later · Requires HA 2026.12.0+ (tested on 2026.12.0)
+**Violet Pool Controller** v2.8.6 · [Website](https://xerolux.github.io/violet-hass/) · [Docs](https://xerolux.github.io/violet-hass/docs/#/home) · [GitHub](https://github.com/Xerolux/violet-hass) · [Issues](https://github.com/Xerolux/violet-hass/issues) · [Marketplace](https://www.home-assistant.io/integrations/marketplace/) · License: AGPL-3.0-or-later · Requires HA 2027.1.0b0+ (tested on 2027.1.0b0)
 Developed with ❤️ for the Home Assistant & Pool Community · [Support](https://xerolux.github.io/violet-hass/#support)

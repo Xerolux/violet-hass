@@ -1,8 +1,7 @@
-# Constraints for the default tox environment (current stable Home Assistant).
-homeassistant==2026.12.0
-pytest-homeassistant==2026.12.0
-# pytest-homeassistant 2026.12.0 patches habluetooth.util.recover_adapter in
-# its mock_bluetooth_adapters fixture. habluetooth 10.0.0 removed that name
-# (replaced by recover_adapter_with_result), which errored every test at
-# setup. The harness pins this version in its "bluetooth" extra.
-habluetooth==7.2.1
+# Constraints for the default tox environment.
+# The supported floor is the 2027.1.0b0 beta (hacs.json); Home Assistant 2027.1.0
+# final is due on 2027-01-06. Raise all three together when that happens: these
+# pins, the floor in hacs.json / requirements*.txt / blueprints, and the label
+# in validate.yml, the assertion in tox.ini and the lines in CLAUDE.md.
+homeassistant==2027.1.0b0
+pytest-homeassistant==2027.1.0b0

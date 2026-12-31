@@ -39,7 +39,7 @@
 
 ---
 
-**Version:** 2.8.5
-**HA:** 2026.12.0+ (getestet mit 2026.12.0)
+**Version:** 2.8.6
+**HA:** 2027.1.0+ (getestet mit 2027.1)
 
 [Website](https://xerolux.github.io/violet-hass/) · [Docs](https://xerolux.github.io/violet-hass/docs/#/home) · [GitHub](https://github.com/Xerolux/violet-hass) · [Issues](https://github.com/Xerolux/violet-hass/issues) · [Marketplace](https://www.home-assistant.io/integrations/marketplace/)

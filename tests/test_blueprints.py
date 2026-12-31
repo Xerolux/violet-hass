@@ -44,8 +44,14 @@ HEAT_PUMP_INPUTS = {
 
 
 def _minimum_home_assistant_version() -> str:
-    """Return the Home Assistant floor the integration declares."""
-    return json.loads((REPO / "hacs.json").read_text(encoding="utf-8"))["homeassistant"]
+    """Return the Home Assistant floor the integration declares.
+
+    ``hacs.json`` may name a beta (``2027.1.0b0``). A blueprint's
+    ``min_version`` must be major.minor.patch, and Home Assistant compares the
+    full version, so the blueprint names the release the beta leads up to.
+    """
+    declared = json.loads((REPO / "hacs.json").read_text(encoding="utf-8"))["homeassistant"]
+    return declared.partition("b")[0] if ".0b" in declared else declared
 
 
 def blueprint_paths() -> list[Path]:
@@ -85,8 +91,10 @@ def test_blueprint_requires_the_supported_home_assistant(path: Path) -> None:
     """A blueprint must not import into a Home Assistant the integration needs.
 
     These blueprints declared ``min_version: "2024.6.0"`` while the integration
-    requires 2026.12.0 (see hacs.json), so Home Assistant happily imported an
-    automation for entities that could never exist on that install.
+    requires 2027.1.0 (see hacs.json), so Home Assistant happily imported an
+    automation for entities that could never exist on that install. A beta
+    floor like 2027.1.0b0 maps to that release: a blueprint's ``min_version``
+    cannot carry a pre-release suffix.
     """
     required = _minimum_home_assistant_version()
     declared = load_blueprint(path).metadata.get("homeassistant", {}).get("min_version")

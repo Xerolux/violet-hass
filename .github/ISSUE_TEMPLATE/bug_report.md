@@ -25,7 +25,7 @@ assignees: ''
 
 | | |
 |---|---|
-| Home Assistant version | <!-- Settings → About, e.g. 2026.12.0 --> |
+| Home Assistant version | <!-- Settings → About, e.g. 2027.1.0 --> |
 | Integration version | <!-- Settings → Devices & Services → Violet Pool Controller, or manifest.json --> |
 | Controller firmware | <!-- The controller's own web UI, or the `firmware` field in the diagnostics download --> |
 | Installed via | <!-- Marketplace / manual copy --> |

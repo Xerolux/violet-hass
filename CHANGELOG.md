@@ -26,6 +26,28 @@ rolling back is safe, and what is worth switching on.
 > **Historical note:** entries up to and including 2.5.7 were written in German,
 > before the language policy existed. They are kept as they were published.
 
+## Version 2.8.6 (2026-12-31)
+
+2.8.6 makes the integration ready for Home Assistant 2027.1 and makes that the minimum: the action editor now hides service fields that do not apply, and no entry is lost to Home Assistant's new cleanup of duplicate unique IDs.
+
+### ⚠️ Upgrade notes
+
+- **⚠️ Breaking: Home Assistant 2027.1 or newer is required.** Do not update to 2.8.6 on Home Assistant 2026.12 or older: the integration declares 2027.1.0b0 and the service descriptions use `visible` conditions, which Home Assistant introduced in 2027.1. Update Home Assistant first, or stay on 2.8.5. Home Assistant 2027.1.0 is released on 6 January 2027; until then only the beta carries it, so the Marketplace offers 2.8.6 to nobody on the stable channel.
+- **Rolling back to 2.8.5 restores support for Home Assistant 2026.12.** No entry, option or setting is migrated by this release, so a rollback changes nothing else.
+- **A second entry for one controller now stays as it is.** Home Assistant 2027.1 removes a config entry whose unique ID another entry already has, devices and entities included. Such a pair could arise from the old discovery behaviour (see 2.8.5). The integration no longer hands that ID to an entry that has none, so nothing is removed on this update. Remove a duplicate entry yourself if you have one; the log names it.
+
+### ✨ New
+
+- **The action editor shows only the fields that apply.** Thirteen fields in nine services appear only while they matter: pump speed only for `speed_control`, the pump duration only for the timed pump actions, the dosing duration only for `manual_dose`, the PV pump speed only for `activate`, the sequence delay only for `sequence`, the target temperature for heater and solar only for `on`, the duration and safety override for backwash and refill only for `run` and `fill`, and speed and action of `control_pump_http` only while `force_off` is off. Actions written in YAML keep accepting the fields as before.
+
+### 🐛 Bugfixes
+
+- **No entry is sacrificed to Home Assistant's duplicate cleanup.** Since 2.8.5 an entry without a unique ID receives one on setup. When a second entry for the same controller already carries that ID, both ended up with the same ID: Home Assistant showed a repair, and from 2027.1 on it removes the lower-ranked entry with its devices and entities at start. The ID is now only assigned when no other entry of the integration has it, and a warning names the entry that holds it. Discovery still recognises the controller by its host address, so it is not offered as a new device.
+
+### 💼 Maintenance
+
+- **Home Assistant 2027.1.0b0 is now the minimum.** `hacs.json` and the requirements declare the beta, so only the beta channel carries the integration until the final release; the five automation blueprints declare 2027.1.0, the release that beta leads up to, because a blueprint cannot name a pre-release. The complete suite passes against Home Assistant 2027.1.0b0 (1624 tests) as well as against 2026.12.0. The documentation now describes the restart after a Marketplace update as the notice at the top of Settings, which replaces the repair in 2027.1.
+
 ## Version 2.8.5 (2026-12-22)
 
 2.8.5 stops Home Assistant from offering a controller that is already set up as a second, discovered device, and raises the minimum to Home Assistant 2026.12.
