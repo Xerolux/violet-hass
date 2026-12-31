@@ -180,6 +180,9 @@ control_pump:
     speed:
       description: Pump speed (1-3)
       default: 2
+      visible:
+        field: action
+        value: speed_control
       selector:
         number:
           min: 1
@@ -188,6 +191,10 @@ control_pump:
     duration:
       description: Duration in seconds
       default: 0
+      visible:
+        field: action
+        operator: in
+        value: [speed_control, force_off, eco_mode, boost_mode]
       selector:
         number:
           min: 0
@@ -225,6 +232,9 @@ smart_dosing:
     duration:
       description: Dosing duration in seconds
       default: 30
+      visible:
+        field: action
+        value: manual_dose
       selector:
         number:
           min: 5
@@ -255,6 +265,9 @@ manage_pv_surplus:
     pump_speed:
       description: Pump speed for PV mode (1-3)
       default: 2
+      visible:
+        field: mode
+        value: activate
       selector:
         number:
           min: 1
@@ -285,6 +298,9 @@ control_dmx_scenes:
     sequence_delay:
       description: Delay between scenes in sequence mode (seconds)
       default: 2
+      visible:
+        field: action
+        value: sequence
       selector:
         number:
           min: 1
@@ -398,6 +414,9 @@ control_heater_http:
           - 'off'
     target_temperature:
       description: Target temperature (10-60°C)
+      visible:
+        field: action
+        value: 'on'
       selector:
         number:
           min: 10
@@ -420,6 +439,9 @@ control_solar_http:
           - 'off'
     target_temperature:
       description: Target temperature (10-60°C)
+      visible:
+        field: action
+        value: 'on'
       selector:
         number:
           min: 10
@@ -463,6 +485,9 @@ control_backwash_http:
       description: Backwash duration in seconds; the run is stopped automatically when it elapses
       required: true
       default: 120
+      visible:
+        field: action
+        value: run
       selector:
         number:
           min: 10
@@ -471,6 +496,9 @@ control_backwash_http:
     safety_override:
       description: Skip the cooldown between two backwash runs
       default: false
+      visible:
+        field: action
+        value: run
       selector:
         boolean: null
 
@@ -1214,6 +1242,9 @@ control_refill_http:
       description: Refill duration in seconds; the valve is closed automatically when it elapses
       required: true
       default: 60
+      visible:
+        field: action
+        value: fill
       selector:
         number:
           min: 10
@@ -1222,6 +1253,9 @@ control_refill_http:
     safety_override:
       description: Skip the cooldown between two refill runs
       default: false
+      visible:
+        field: action
+        value: fill
       selector:
         boolean: null
 
@@ -1374,6 +1408,10 @@ control_pump_http:
   fields:
     speed:
       description: Pump speed level (1-3)
+      visible:
+        field: force_off
+        operator: not_eq
+        value: true
       selector:
         number:
           min: 1
@@ -1381,6 +1419,10 @@ control_pump_http:
           mode: slider
     action:
       description: Control action
+      visible:
+        field: force_off
+        operator: not_eq
+        value: true
       selector:
         select:
           options:

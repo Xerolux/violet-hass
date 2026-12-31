@@ -121,6 +121,48 @@ class TestBackfillUniqueId:
             "192.168.1.50-1"
         )
 
+    def test_an_id_another_entry_already_has_is_not_assigned(self) -> None:
+        """Home Assistant 2027.1 removes an entry that shares a unique id.
+
+        The discovery flow kept offering a controller whose entry had no unique
+        id, so a second entry can exist for it - carrying exactly the id the
+        backfill would build here.
+        """
+        hass = MagicMock()
+        entry = _entry({CONF_API_URL: "192.168.1.50", CONF_DEVICE_ID: 1})
+        entry.entry_id = "legacy"
+        second = _entry({CONF_API_URL: "192.168.1.50"}, unique_id="192.168.1.50-1")
+        second.entry_id = "discovered"
+        hass.config_entries.async_entries.return_value = [second, entry]
+
+        _backfill_unique_id(hass, entry)
+
+        hass.config_entries.async_update_entry.assert_not_called()
+
+    def test_another_entry_with_a_different_id_does_not_block(self) -> None:
+        hass = MagicMock()
+        entry = _entry({CONF_API_URL: "192.168.1.50", CONF_DEVICE_ID: 1})
+        entry.entry_id = "legacy"
+        other_controller = _entry({}, unique_id="192.168.1.51-1")
+        other_controller.entry_id = "other"
+        hass.config_entries.async_entries.return_value = [other_controller, entry]
+
+        _backfill_unique_id(hass, entry)
+
+        hass.config_entries.async_update_entry.assert_called_once_with(
+            entry, unique_id="192.168.1.50-1"
+        )
+
+    def test_the_entry_itself_is_not_mistaken_for_a_collision(self) -> None:
+        """It is part of the entry list too, so identity decides, not the id."""
+        hass = MagicMock()
+        entry = _entry({CONF_API_URL: "192.168.1.50"})
+        hass.config_entries.async_entries.return_value = [entry]
+
+        _backfill_unique_id(hass, entry)
+
+        hass.config_entries.async_update_entry.assert_called_once()
+
 
 class TestHostAlreadyConfigured:
     """The second guard: match on the host, whatever the unique id says."""

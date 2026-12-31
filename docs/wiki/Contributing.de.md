@@ -40,10 +40,10 @@ Beiträge sind herzlich willkommen – egal ob Bug-Reports, Feature-Requests, Do
    Was ist das Problem? (1-2 Sätze)
 
 2. ENVIRONMENT
-   - Home Assistant Version: 2026.12.x (Minimum: 2026.12.0)
+   - Home Assistant Version: 2027.1.x (Minimum: 2027.1.0)
    - Integration Version: 2.0.0
    - Controller Firmware: x.x.x
-   - Python-Laufzeit: wird von Home Assistant 2026.12.0+ bereitgestellt
+   - Python-Laufzeit: wird von Home Assistant 2027.1.0+ bereitgestellt
 
 3. SCHRITTE ZUM REPRODUZIEREN
    1. Integration hinzufügen mit ...

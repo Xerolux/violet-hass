@@ -60,8 +60,8 @@
 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xerolux&repository=violet-hass&category=integration" target="_blank" rel="noopener noreferrer"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace." /></a>
 
 > The **Marketplace** is built into Home Assistant 2026.11 and newer.
-> Violet 2.8.5 requires Home Assistant 2026.12.0 or newer.
-> If you are still on Home Assistant 2026.11, stay on Violet 2.8.4 until you upgrade Home Assistant.
+> Violet 2.8.6 requires Home Assistant 2027.1.0b0 or newer (the 2027.1 beta; the final release follows on 6 January 2027).
+> If you are still on Home Assistant 2026.12 or older, stay on Violet 2.8.5 until you upgrade Home Assistant.
 
 **Marketplace (built in, nothing to install):**
 ```
@@ -69,7 +69,7 @@ Settings → Marketplace → search "Violet Pool Controller" → Install
 ```
 Fallback if it does not show up yet: **"Add from link"** (top right) →
 `https://github.com/Xerolux/violet-hass` → **Add**
-If a repair asks you to restart Home Assistant afterwards, use its restart button.
+Afterwards, restart Home Assistant from the notice at the top of **Settings**.
 <!-- ha-marketplace:exclude-end -->
 
 **Set Up Integration**
@@ -102,10 +102,10 @@ The full documentation is available in the **[Wiki][wiki]**:
 
 ## 🔑 Requirements
 
-- Home Assistant **2026.12.0+** (tested against 2026.12.0)
+- Home Assistant **2027.1.0b0+** (tested against 2027.1.0b0)
 - Installation via the built-in **Marketplace** (Home Assistant 2026.11+)
 - Violet Pool Controller accessible on your local network
-- Python runtime managed by Home Assistant 2026.12.0+
+- Python runtime managed by Home Assistant 2027.1.0b0+
 - Standalone API package supports Python 3.12+
 
 ---

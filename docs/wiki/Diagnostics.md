@@ -36,7 +36,7 @@ Basic integration information:
 
 ```json
 "integration": {
-  "version": "2.8.5",
+  "version": "2.8.6",
   "domain": "violet_pool_controller"
 }
 ```

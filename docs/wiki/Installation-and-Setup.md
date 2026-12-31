@@ -35,16 +35,16 @@
 
 | Requirement | Minimum | Recommended |
 |-------------|---------|-------------|
-| Integration | 2.8.5 | 2.8.5 (latest release) |
-| Home Assistant | 2026.12.0 | 2026.12.x (current) |
-| Python | Provided by Home Assistant 2026.12.0+ | Managed by Home Assistant |
+| Integration | 2.8.6 | 2.8.6 (latest release) |
+| Home Assistant | 2027.1.0 | 2027.1.x (current) |
+| Python | Provided by Home Assistant 2027.1.0+ | Managed by Home Assistant |
 | Network | Controller reachable via HTTP | Static IP address (DHCP reservation) |
 | Marketplace | Built into HA 2026.11+ | Marketplace |
 | Storage | <10 MB | – |
 
-> **Note**: Home Assistant 2026.12 is the floor because the integration
+> **Note**: Home Assistant 2027.1 is the floor because the integration
 > targets its APIs directly: child devices in the device registry, the
-> native climate temperatures and `UpdateFailedUnreachable`. CI runs against 2026.12.0.
+> native climate temperatures and `UpdateFailedUnreachable`; since 2027.1 the action editor also hides fields that do not apply. CI runs against 2027.1.
 
 ---
 
@@ -74,7 +74,7 @@ Or open the repository page directly from here:
 
 1. Open the **"Violet Pool Controller"** repository page
 2. Click **"Install"** and confirm the version
-3. When asked, restart Home Assistant (a repair reminds you)
+3. Restart Home Assistant when **Settings** shows the restart notice
 
 ### Step 3: Add Integration
 
@@ -285,7 +285,7 @@ docker restart homeassistant  # or via HA UI
 
 1. **Settings → Updates** → "Violet Pool Controller" → **"Update"**
    (or open the repository under **Settings → Marketplace**)
-2. Restart Home Assistant (a repair reminds you)
+2. Restart Home Assistant when **Settings** shows the restart notice
 3. For breaking changes: check integration config
 
 ### Manually
